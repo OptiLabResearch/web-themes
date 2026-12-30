@@ -37,7 +37,7 @@
     "./init": "./dist/web-themes-init.js",
     "./picker": {
       "types": "./types/index.d.ts",
-      "import": "./dist/web-themes-picker.js"
+      "import": "./dist/web-themes.js"
     },
     "./element": {
       "types": "./types/index.d.ts",

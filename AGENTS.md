@@ -14,4 +14,5 @@ Framework-independent appearance & theming library (`--wt-*` semantic tokens, 7 
 - Zero runtime dependencies, zero global CSS resets, zero external font/network requests.
 - Keep `src/css/themes/*.css` single-source; `scripts/build.mjs` auto-generates `@media (prefers-color-scheme: dark)` parity.
 - Do not strip spaces around `+` in `minifyCss()` (breaks CSS `calc()`).
+- Design direction & verified tokens: see [docs/DESIGN.md](docs/DESIGN.md).
 - Always run `npm test` before tagging releases.

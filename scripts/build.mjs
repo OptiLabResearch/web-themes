@@ -146,9 +146,6 @@ const esmBundle = [
 ].join('\n\n');
 write(path.join(distDir, 'web-themes.js'), esmBundle + '\n');
 
-// ESM picker-only bundle (imports core parts inline so it's zero-dep self-contained)
-write(path.join(distDir, 'web-themes-picker.js'), esmBundle + '\n');
-
 // Standalone Web Component bundle (inlines minified picker.css into Shadow DOM)
 const elementBundle = [
   banner,

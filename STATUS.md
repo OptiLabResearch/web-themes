@@ -1,23 +1,22 @@
 # STATUS.md — web-themes
 
 ## State
-- v1.0.0 complete and verified in `/srv/projects/shared/web-themes`.
-- Build passes (`dist/web-themes-core.min.css` 34.50 KB, `dist/web-themes.min.css` 50.22 KB, `dist/web-themes-element.js` 37.44 KB, `dist/web-themes-init.js` 2.95 KB).
-- WCAG 2.2 AA audit: 224/224 checks passed across all 14 palettes.
-- Unit tests: 8/8 passed. Playwright E2E: all 56 combinations, persistence, Escape focus, vanilla example, reduced-motion, forced-colors, and mobile bottom sheet passed with zero console errors.
-- Screenshots inspected visually and saved in `docs/assets/`.
+- Replay branch `optilab-replay` completed Stages 0–9 cleanly from `main` (`314742a`).
+- Added `CONTRIBUTING.md`, `SECURITY.md`, `docs/DESIGN.md` (linked in `AGENTS.md`).
+- Removed duplicate `dist/web-themes-picker.js` (aliased `./picker` export to `./dist/web-themes.js`).
+- Added explicit value labels to SVG bar chart and removed stray `Series 5` legend item.
+- Verified: 224/224 WCAG 2.2 AA, 8/8 unit, 56/56 Playwright E2E, syntax/security checks, pack dry-run (46 files, 72.1 kB).
 
 ## In Progress
-- GitHub repository creation, v1.0.0 release push, and Agent Skill installation into Codex & Antigravity.
+- None (awaiting owner approval to merge `optilab-replay` into `main` and cut `v1.0.1` patch release).
 
 ## Next Action
-- Optionally configure `NPM_TOKEN` repo secret if publishing to the public npm registry.
+- Owner review: merge `optilab-replay` into `main`, tag `v1.0.1`, push when ready.
 
 ## Key Files
-- `src/css/tokens.css`, `src/css/themes/*.css`, `src/css/styles/*.css`, `src/css/components.css`, `src/css/picker.css`
-- `src/js/core.js`, `src/js/init.js`, `src/js/picker.js`, `src/js/element.js`, `src/js/schema.js`
-- `showcase/`, `examples/`, `scripts/build.mjs`, `scripts/wcag-audit.mjs`
-- `skills/web-themes/SKILL.md`, `docs/*.md`
+- `CONTRIBUTING.md`, `SECURITY.md`, `docs/DESIGN.md`, `AGENTS.md`
+- `scripts/build.mjs`, `package.json`, `showcase/index.html`
+- `src/css/*`, `src/js/*`, `dist/*`, `tests/*`
 
 ## Blockers
-- None (npm registry login is not configured locally; GitHub Release is used instead).
+- None. No pushes, publishes, or live-service changes were performed on `optilab-replay`.
