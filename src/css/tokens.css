@@ -1,0 +1,131 @@
+/*
+ * web-themes — Base semantic token schema (v1)
+ * Zero global resets. Only defines CSS custom properties on :root.
+ */
+
+:root {
+  --wt-schema-version: 1;
+
+  /* Typography families (system stacks — zero external font requests) */
+  --wt-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --wt-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, "Times New Roman", Times, serif;
+  --wt-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Default semantic typography roles (overridden by design styles) */
+  --wt-font-heading: var(--wt-font-sans);
+  --wt-font-body: var(--wt-font-sans);
+  --wt-heading-weight: 650;
+  --wt-heading-tracking: -0.02em;
+  --wt-heading-leading: 1.2;
+
+  /* Type scale */
+  --wt-text-xs: 0.75rem;
+  --wt-text-sm: 0.875rem;
+  --wt-text-base: 0.9375rem;
+  --wt-text-lg: 1.125rem;
+  --wt-text-xl: 1.375rem;
+  --wt-text-2xl: 1.75rem;
+  --wt-text-3xl: 2.25rem;
+
+  /* Line heights */
+  --wt-leading-tight: 1.2;
+  --wt-leading-snug: 1.375;
+  --wt-leading-normal: 1.5;
+  --wt-leading-relaxed: 1.65;
+
+  /* Letter spacing */
+  --wt-tracking-tight: -0.02em;
+  --wt-tracking-normal: 0em;
+  --wt-tracking-wide: 0.04em;
+
+  /* Font weights */
+  --wt-weight-normal: 400;
+  --wt-weight-medium: 500;
+  --wt-weight-semibold: 600;
+  --wt-weight-bold: 700;
+
+  /* Spacing scale */
+  --wt-space-0: 0rem;
+  --wt-space-1: 0.25rem;
+  --wt-space-2: 0.5rem;
+  --wt-space-3: 0.75rem;
+  --wt-space-4: 1rem;
+  --wt-space-5: 1.25rem;
+  --wt-space-6: 1.5rem;
+  --wt-space-8: 2rem;
+  --wt-space-10: 2.5rem;
+  --wt-space-12: 3rem;
+
+  /* Component geometry defaults (modern style baseline) */
+  --wt-card-padding: 1.25rem;
+  --wt-control-height: 2.375rem;
+  --wt-control-height-sm: 2rem;
+  --wt-control-height-lg: 2.75rem;
+  --wt-control-px: 0.875rem;
+  --wt-section-gap: 1.5rem;
+  --wt-grid-gap: 1rem;
+
+  /* Radii */
+  --wt-radius-none: 0px;
+  --wt-radius-sm: 0.375rem;
+  --wt-radius-md: 0.5rem;
+  --wt-radius-lg: 0.75rem;
+  --wt-radius-xl: 1rem;
+  --wt-radius-full: 9999px;
+
+  --wt-card-radius: var(--wt-radius-lg);
+  --wt-btn-radius: var(--wt-radius-md);
+  --wt-input-radius: var(--wt-radius-md);
+  --wt-badge-radius: var(--wt-radius-full);
+  --wt-popover-radius: var(--wt-radius-lg);
+
+  /* Borders */
+  --wt-border-width: 1px;
+  --wt-card-border-width: 1px;
+  --wt-ring-width: 2px;
+  --wt-ring-offset-width: 2px;
+
+  /* Motion */
+  --wt-duration-fast: 120ms;
+  --wt-duration-normal: 180ms;
+  --wt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-index layers */
+  --wt-z-dropdown: 40;
+  --wt-z-sticky: 50;
+  --wt-z-overlay: 60;
+  --wt-z-modal: 70;
+  --wt-z-popover: 80;
+  --wt-z-toast: 90;
+
+  /* Default shadow scale (uses theme --wt-shadow-color) */
+  --wt-shadow-color: 15 23 42;
+  --wt-shadow-none: none;
+  --wt-shadow-xs: 0 1px 2px rgb(var(--wt-shadow-color) / 0.05);
+  --wt-shadow-sm: 0 1px 3px rgb(var(--wt-shadow-color) / 0.08), 0 1px 2px -1px rgb(var(--wt-shadow-color) / 0.06);
+  --wt-shadow-md: 0 4px 12px -2px rgb(var(--wt-shadow-color) / 0.1), 0 2px 6px -2px rgb(var(--wt-shadow-color) / 0.06);
+  --wt-shadow-lg: 0 16px 36px -8px rgb(var(--wt-shadow-color) / 0.18), 0 4px 12px -4px rgb(var(--wt-shadow-color) / 0.08);
+
+  --wt-card-shadow: var(--wt-shadow-xs);
+  --wt-btn-shadow: none;
+  --wt-popover-shadow: var(--wt-shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wt-duration-fast: 0ms;
+    --wt-duration-normal: 0ms;
+  }
+}
+
+/* Forced colors (Windows High Contrast) safety */
+@media (forced-colors: active) {
+  :root {
+    --wt-shadow-xs: none;
+    --wt-shadow-sm: none;
+    --wt-shadow-md: none;
+    --wt-shadow-lg: none;
+    --wt-card-shadow: none;
+    --wt-popover-shadow: none;
+  }
+}

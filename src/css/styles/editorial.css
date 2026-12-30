@@ -1,0 +1,31 @@
+/*
+ * Design Style: Editorial
+ * Elegant serif headings, refined typography, understated flat-leaning surfaces.
+ */
+
+[data-style="editorial"] {
+  --wt-font-heading: var(--wt-font-serif);
+  --wt-font-body: var(--wt-font-sans);
+  --wt-heading-weight: 600;
+  --wt-heading-tracking: -0.01em;
+  --wt-heading-leading: 1.15;
+
+  --wt-card-padding: 1.5rem;
+  --wt-control-height: 2.4375rem;
+  --wt-control-height-sm: 2rem;
+  --wt-control-height-lg: 2.75rem;
+  --wt-control-px: 1rem;
+  --wt-section-gap: 2rem;
+  --wt-grid-gap: 1.25rem;
+
+  --wt-card-radius: 0.25rem;
+  --wt-btn-radius: 0.1875rem;
+  --wt-input-radius: 0.1875rem;
+  --wt-badge-radius: 0.1875rem;
+  --wt-popover-radius: 0.375rem;
+
+  --wt-card-border-width: 1px;
+  --wt-card-shadow: none;
+  --wt-btn-shadow: none;
+  --wt-popover-shadow: var(--wt-shadow-md);
+}

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="system" data-style="modern">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive gallery for web-themes: 7 light/dark color themes, 4 design styles, semantic CSS tokens, and an accessible appearance picker." />
+  <title>web-themes — Interactive Appearance Gallery</title>
+  <script src="../dist/web-themes-init.js"></script>
+  <link rel="stylesheet" href="../dist/web-themes.min.css" />
+  <link rel="stylesheet" href="../src/css/base.css" />
+  <link rel="stylesheet" href="./showcase.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+            <circle cx="17" cy="17" r="4"></circle>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">web-themes</div>
+          <div class="brand-ver">v1.0.0 · schema v1</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group-label">Gallery</div>
+        <a class="wt-nav-item" href="#overview" aria-current="page">Overview</a>
+        <a class="wt-nav-item" href="#analytics">Analytics &amp; Charts</a>
+        <a class="wt-nav-item" href="#records">Tables &amp; Records</a>
+        <a class="wt-nav-item" href="#controls">Forms &amp; Buttons</a>
+        <a class="wt-nav-item" href="#overlays">Menus &amp; Dialogs</a>
+        <a class="wt-nav-item" href="#typography">Typography</a>
+        <a class="wt-nav-item" href="#notifications">Notifications</a>
+        <a class="wt-nav-item" href="#tokens">Live Tokens</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-card wt-surface">
+          <div class="sidebar-card-title">Active setup</div>
+          <div class="sidebar-card-meta" id="sidebar-summary">Default · System · Modern</div>
+          <div class="sidebar-card-hint">56 combinations · 0 runtime deps</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="wt-btn wt-btn-icon wt-btn-ghost mobile-menu-btn" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <div class="topbar-title">Appearance Gallery</div>
+            <div class="topbar-subtitle">Test every theme, mode, and style live</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="wt-badge wt-badge-accent topbar-pill" id="active-pill">default · modern</span>
+          <wt-appearance-picker show-label align="right" label="Appearance"></wt-appearance-picker>
+        </div>
+      </header>
+
+      <main id="main-content" class="content">
+        <!-- Hero + Live Matrix Switcher -->
+        <section id="overview" class="section">
+          <div class="hero">
+            <div>
+              <h1 class="hero-title">One token system for every web project.</h1>
+              <p class="hero-lead">
+                Three independent layers—<strong>color theme</strong>, <strong>appearance mode</strong>, and <strong>design style</strong>—controlled by HTML data attributes and semantic <code>--wt-*</code> custom properties. Zero resets, zero external fonts, WCAG 2.2 AA verified.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="wt-btn wt-btn-primary" id="open-demo-dialog">Preview dialog</button>
+              <button type="button" class="wt-btn" id="randomize-combo">Shuffle combination</button>
+            </div>
+          </div>
+
+          <div class="wt-card switcher-bar" aria-label="Quick appearance switcher">
+            <div class="switcher-row">
+              <span class="switcher-label">Theme</span>
+              <div class="switcher-chips" id="quick-themes" role="group" aria-label="Color themes"></div>
+            </div>
+            <div class="switcher-split">
+              <div class="switcher-row">
+                <span class="switcher-label">Mode</span>
+                <div class="switcher-chips" id="quick-modes" role="group" aria-label="Appearance modes"></div>
+              </div>
+              <div class="switcher-row">
+                <span class="switcher-label">Style</span>
+                <div class="switcher-chips" id="quick-styles" role="group" aria-label="Design styles"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPIs & Charts -->
+        <section id="analytics" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Dashboard &amp; Charts</h2>
+            <p class="section-desc">Semantic KPI surfaces paired with SVG charts bound directly to <code>--wt-chart-1..6</code>.</p>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="wt-card kpi-card">
+              <div class="kpi-label">Active Sites</div>
+              <div class="kpi-value">42</div>
+              <div class="kpi-meta"><span class="wt-badge wt-badge-success">+18%</span> vs last quarter</div>
+            </article>
+            <article class="wt-card kpi-card">
+              <div class="kpi-label">Token Contrast</div>
+              <div class="kpi-value">224/224</div>
+              <div class="kpi-meta"><span class="wt-badge wt-badge-accent">WCAG AA</span> all 14 palettes</div>
+            </article>
+            <article class="wt-card kpi-card">
+              <div class="kpi-label">Core CSS Size</div>
+              <div class="kpi-value">34.5 KB</div>
+              <div class="kpi-meta"><span class="wt-badge wt-badge-info">minified</span> zero runtime deps</div>
+            </article>
+            <article class="wt-card kpi-card">
+              <div class="kpi-label">Combinations</div>
+              <div class="kpi-value">56</div>
+              <div class="kpi-meta"><span class="wt-badge wt-badge-warning">7 × 2 × 4</span> layers</div>
+            </article>
+          </div>
+
+          <div class="chart-grid">
+            <article class="wt-card">
+              <div class="card-head-inline">
+                <div>
+                  <h3 class="wt-card-title">Monthly Adoption</h3>
+                  <p class="wt-card-desc">Consuming apps migrating to shared tokens</p>
+                </div>
+                <span class="wt-badge wt-badge-accent">2026</span>
+              </div>
+              <div class="chart-box" role="img" aria-label="Bar chart showing monthly adoption growing from 14 to 42 sites">
+                <svg viewBox="0 0 420 185" class="chart-svg">
+                  <line x1="28" y1="25" x2="408" y2="25" class="chart-grid-line" />
+                  <line x1="28" y1="65" x2="408" y2="65" class="chart-grid-line" />
+                  <line x1="28" y1="105" x2="408" y2="105" class="chart-grid-line" />
+                  <line x1="28" y1="145" x2="408" y2="145" class="chart-grid-line" />
+                  <g class="chart-bars">
+                    <rect x="44" y="108" width="28" height="37" rx="4" fill="var(--wt-chart-2)" />
+                    <rect x="92" y="96" width="28" height="49" rx="4" fill="var(--wt-chart-2)" />
+                    <rect x="140" y="84" width="28" height="61" rx="4" fill="var(--wt-chart-1)" />
+                    <rect x="188" y="74" width="28" height="71" rx="4" fill="var(--wt-chart-1)" />
+                    <rect x="236" y="60" width="28" height="85" rx="4" fill="var(--wt-chart-1)" />
+                    <rect x="284" y="46" width="28" height="99" rx="4" fill="var(--wt-chart-3)" />
+                    <rect x="332" y="34" width="28" height="111" rx="4" fill="var(--wt-chart-1)" />
+                  </g>
+                  <g class="chart-axis-text">
+                    <text x="58" y="166">Jun</text>
+                    <text x="106" y="166">Jul</text>
+                    <text x="154" y="166">Aug</text>
+                    <text x="202" y="166">Sep</text>
+                    <text x="250" y="166">Oct</text>
+                    <text x="298" y="166">Nov</text>
+                    <text x="346" y="166">Dec</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+            <article class="wt-card">
+              <div class="card-head-inline">
+                <div>
+                  <h3 class="wt-card-title">Palette Series</h3>
+                  <p class="wt-card-desc">Multi-series legibility across light &amp; dark modes</p>
+                </div>
+                <span class="wt-badge wt-badge-success">Live</span>
+              </div>
+              <div class="chart-box" role="img" aria-label="Line chart showing two data series over seven checkpoints">
+                <svg viewBox="0 0 420 185" class="chart-svg">
+                  <line x1="20" y1="25" x2="404" y2="25" class="chart-grid-line" />
+                  <line x1="20" y1="65" x2="404" y2="65" class="chart-grid-line" />
+                  <line x1="20" y1="105" x2="404" y2="105" class="chart-grid-line" />
+                  <line x1="20" y1="145" x2="404" y2="145" class="chart-grid-line" />
+                  <polyline fill="none" stroke="var(--wt-chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    points="28,120 88,98 148,106 208,68 268,72 328,44 388,36" />
+                  <polyline fill="none" stroke="var(--wt-chart-4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    points="28,136 88,122 148,118 208,98 268,88 328,74 388,58" />
+                  <polyline fill="none" stroke="var(--wt-chart-3)" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"
+                    points="28,102 88,88 148,80 208,82 268,54 328,60 388,48" />
+                  <g>
+                    <circle cx="388" cy="36" r="4.5" fill="var(--wt-chart-1)" />
+                    <circle cx="388" cy="58" r="4.5" fill="var(--wt-chart-4)" />
+                    <circle cx="388" cy="48" r="4.5" fill="var(--wt-chart-3)" />
+                  </g>
+                </svg>
+              </div>
+              <div class="chart-legend">
+                <span><i style="background: var(--wt-chart-1)"></i>Series 1</span>
+                <span><i style="background: var(--wt-chart-3)"></i>Series 3</span>
+                <span><i style="background: var(--wt-chart-4)"></i>Series 4</span>
+                <span><i style="background: var(--wt-chart-5)"></i>Series 5</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Data Table -->
+        <section id="records" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Cards &amp; Tables</h2>
+            <p class="section-desc">Structured data views adapting automatically to border weight, radius, and surface elevation.</p>
+          </div>
+
+          <div class="wt-table-wrap">
+            <table class="wt-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Stack</th>
+                  <th>Default Theme</th>
+                  <th>Style</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Docs Portal</strong></td>
+                  <td>Vanilla HTML/CSS</td>
+                  <td>Paper</td>
+                  <td>Editorial</td>
+                  <td><span class="wt-badge wt-badge-success">Synced</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Metrics Console</strong></td>
+                  <td>React + Vite</td>
+                  <td>Nordic</td>
+                  <td>Minimal</td>
+                  <td><span class="wt-badge wt-badge-success">Synced</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Customer Hub</strong></td>
+                  <td>Next.js App Router</td>
+                  <td>Default</td>
+                  <td>Modern</td>
+                  <td><span class="wt-badge wt-badge-info">CSP Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Homelab Index</strong></td>
+                  <td>Python + Flask</td>
+                  <td>Forest</td>
+                  <td>Soft</td>
+                  <td><span class="wt-badge wt-badge-warning">Review</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Public Status</strong></td>
+                  <td>Static Dist</td>
+                  <td>High Contrast</td>
+                  <td>Minimal</td>
+                  <td><span class="wt-badge wt-badge-accent">AAA Target</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Buttons & Form Controls -->
+        <section id="controls" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Buttons &amp; Form Controls</h2>
+            <p class="section-desc">Consistent control heights, focus rings, input borders, and interactive states.</p>
+          </div>
+
+          <div class="two-col">
+            <article class="wt-card">
+              <h3 class="wt-card-title">Action hierarchy</h3>
+              <p class="wt-card-desc">Primary, secondary, outline, ghost, and destructive actions.</p>
+              <div class="btn-row">
+                <button type="button" class="wt-btn wt-btn-primary">Primary</button>
+                <button type="button" class="wt-btn wt-btn-secondary">Secondary</button>
+                <button type="button" class="wt-btn">Outline</button>
+                <button type="button" class="wt-btn wt-btn-ghost">Ghost</button>
+                <button type="button" class="wt-btn wt-btn-danger">Delete</button>
+                <button type="button" class="wt-btn" disabled>Disabled</button>
+              </div>
+              <hr class="wt-divider" />
+              <div class="btn-row">
+                <button type="button" class="wt-btn wt-btn-primary wt-btn-sm">Small</button>
+                <button type="button" class="wt-btn wt-btn-primary">Default</button>
+                <button type="button" class="wt-btn wt-btn-primary wt-btn-lg">Large</button>
+              </div>
+            </article>
+
+            <article class="wt-card">
+              <h3 class="wt-card-title">Project configuration</h3>
+              <p class="wt-card-desc">Accessible labels, placeholders, select menus, and checkboxes.</p>
+              <form class="form-stack" id="demo-form">
+                <div>
+                  <label class="wt-label" for="ns-input">Storage namespace</label>
+                  <input class="wt-input" id="ns-input" type="text" placeholder="e.g. my-dashboard" value="web-themes" />
+                </div>
+                <div>
+                  <label class="wt-label" for="mode-select">Fallback mode</label>
+                  <select class="wt-select" id="mode-select">
+                    <option value="system">System preference</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="wt-label" for="notes-area">Notes</label>
+                  <textarea class="wt-textarea" id="notes-area" placeholder="Optional integration notes..."></textarea>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" checked />
+                  <span>Prevent flash of unstyled theme on initial load</span>
+                </label>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- Dropdowns & Dialogs -->
+        <section id="overlays" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Dropdowns &amp; Dialogs</h2>
+            <p class="section-desc">Elevated popovers and native <code>&lt;dialog&gt;</code> modals with accessible backdrops.</p>
+          </div>
+
+          <div class="two-col">
+            <article class="wt-card">
+              <h3 class="wt-card-title">Dropdown menu</h3>
+              <p class="wt-card-desc">Zero-dependency disclosure menu using semantic tokens.</p>
+              <details class="demo-dropdown">
+                <summary class="wt-btn">
+                  Actions
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="demo-menu wt-surface">
+                  <button type="button" class="wt-nav-item demo-menu-item" data-action="copy-snippet">Copy HTML snippet</button>
+                  <button type="button" class="wt-nav-item demo-menu-item" data-action="open-dialog">Open settings dialog</button>
+                  <button type="button" class="wt-nav-item demo-menu-item" data-action="reset">Reset appearance</button>
+                </div>
+              </details>
+            </article>
+
+            <article class="wt-card">
+              <h3 class="wt-card-title">Modal dialog</h3>
+              <p class="wt-card-desc">Built on native HTML dialog with Escape key &amp; focus return.</p>
+              <div class="btn-row">
+                <button type="button" class="wt-btn wt-btn-primary" id="open-demo-dialog-2">Open dialog</button>
+                <span class="wt-muted" id="action-feedback" aria-live="polite"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Typography -->
+        <section id="typography" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Typography</h2>
+            <p class="section-desc">Switch to <strong>Editorial</strong> style to see serif headings paired with clean body prose.</p>
+          </div>
+
+          <article class="wt-card typo-specimen">
+            <div class="typo-kicker">Specimen · System Fonts Only</div>
+            <h3 class="typo-h1">Clarity endures longer than ornament.</h3>
+            <p class="typo-lead">
+              Semantic tokens let typography, spacing, and color evolve independently across every page without rewriting component stylesheets.
+            </p>
+            <blockquote class="typo-quote">
+              “Design styles adjust visual presentation—radius, elevation, rhythm, and type—while preserving layout, navigation, and application behavior.”
+            </blockquote>
+            <p class="typo-body">
+              Inline code uses your platform monospace stack: <code>data-theme="paper" data-style="editorial"</code>.
+            </p>
+          </article>
+        </section>
+
+        <!-- Notifications -->
+        <section id="notifications" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Notifications &amp; Status Indicators</h2>
+            <p class="section-desc">Theme-aware alerts and badges verified for readable contrast on soft backgrounds.</p>
+          </div>
+
+          <div class="alert-grid">
+            <div class="wt-alert wt-alert-success" role="status">
+              <strong>Contrast verified</strong>
+              <span>All 224 automated WCAG 2.2 AA checks pass across light and dark variants.</span>
+            </div>
+            <div class="wt-alert wt-alert-info" role="status">
+              <strong>System sync enabled</strong>
+              <span>When Mode is set to System, changes to OS appearance apply immediately.</span>
+            </div>
+            <div class="wt-alert wt-alert-warning" role="status">
+              <strong>Storage unavailable?</strong>
+              <span>Invalid or blocked localStorage gracefully falls back to configured defaults.</span>
+            </div>
+            <div class="wt-alert wt-alert-danger" role="alert">
+              <strong>Schema validation</strong>
+              <span>Unrecognized theme or style identifiers are safely ignored rather than breaking styles.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Token Inspector -->
+        <section id="tokens" class="section">
+          <div class="section-head">
+            <h2 class="section-title">Live Token Swatches</h2>
+            <p class="section-desc">Computed CSS custom property values for the currently active theme and mode.</p>
+          </div>
+          <div class="swatch-grid" id="swatch-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Native Dialog -->
+  <dialog class="wt-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <h2 class="wt-card-title" id="demo-dialog-title">Appearance integration snippet</h2>
+    <p class="wt-card-desc">Drop this into any HTML page to use the current theme system with zero build tools.</p>
+    <pre class="code-block" id="snippet-preview"></pre>
+    <div class="dialog-actions">
+      <button type="button" class="wt-btn wt-btn-ghost" id="close-demo-dialog">Close</button>
+      <button type="button" class="wt-btn wt-btn-primary" id="copy-snippet-btn">Copy snippet</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./showcase.js"></script>
+</body>
+</html>

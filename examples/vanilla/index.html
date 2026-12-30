@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-themes — Vanilla HTML Example</title>
+  <!-- CSP-compatible synchronous FOUC prevention with custom project defaults -->
+  <script
+    src="../../dist/web-themes-init.js"
+    data-namespace="vanilla-example"
+    data-default-theme="paper"
+    data-default-mode="system"
+    data-default-style="editorial"
+  ></script>
+  <link rel="stylesheet" href="../../dist/web-themes.min.css" />
+  <link rel="stylesheet" href="../../src/css/base.css" />
+  <style>
+    .wrap { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 style="margin: 0; font-size: 1.5rem;">Vanilla Example</h1>
+      <wt-appearance-picker
+        show-label
+        namespace="vanilla-example"
+        default-theme="paper"
+        default-style="editorial"
+      ></wt-appearance-picker>
+    </header>
+    <main class="wt-card">
+      <h2 class="wt-card-title">Zero build step</h2>
+      <p class="wt-card-desc">
+        This page loads self-hosted <code>dist/web-themes-init.js</code>, <code>dist/web-themes.min.css</code>, and the optional <code>&lt;wt-appearance-picker&gt;</code> Web Component.
+      </p>
+      <div style="display:flex; gap:0.6rem; margin-top:1rem;">
+        <button type="button" class="wt-btn wt-btn-primary">Primary action</button>
+        <button type="button" class="wt-btn">Secondary</button>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../../dist/web-themes-element.js"></script>
+</body>
+</html>

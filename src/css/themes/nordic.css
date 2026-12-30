@@ -1,0 +1,148 @@
+/*
+ * Theme: Nordic
+ * Cool Scandinavian blue-gray palette inspired by Nord (MIT License).
+ * https://www.nordtheme.com/docs/colors-and-palettes/
+ */
+
+[data-theme="nordic"] {
+  color-scheme: light;
+  --wt-shadow-color: 46 52 64;
+
+  --wt-bg: #eceff4;
+  --wt-bg-subtle: #e5e9f0;
+  --wt-bg-muted: #d8dee9;
+  --wt-surface: #f7f9fc;
+  --wt-surface-hover: #eef2f7;
+  --wt-surface-active: #e5e9f0;
+  --wt-surface-raised: #ffffff;
+  --wt-overlay: rgb(46 52 64 / 0.48);
+
+  --wt-text: #2e3440;
+  --wt-text-secondary: #3b4252;
+  --wt-text-muted: #4c566a;
+  --wt-text-inverse: #eceff4;
+
+  --wt-border-subtle: #d8dee9;
+  --wt-border: #c5cedd;
+  --wt-border-strong: #9aa7bd;
+
+  /* Nord10 darkened slightly for crisp WCAG AA button/link contrast */
+  --wt-accent: #43648c;
+  --wt-accent-hover: #365274;
+  --wt-accent-active: #2b425e;
+  --wt-accent-soft: #e0e8f2;
+  --wt-accent-text: #365274;
+  --wt-accent-fg: #f7f9fc;
+
+  --wt-secondary: #e5e9f0;
+  --wt-secondary-hover: #d8dee9;
+  --wt-secondary-fg: #2e3440;
+
+  --wt-input-bg: #ffffff;
+  --wt-input-border: #c5cedd;
+  --wt-input-border-hover: #9aa7bd;
+  --wt-input-focus: #43648c;
+  --wt-placeholder: #5a657b;
+
+  --wt-ring: #5e81ac;
+  --wt-ring-offset: #eceff4;
+
+  --wt-success: #466939;
+  --wt-success-soft: #e8f0e4;
+  --wt-success-text: #36532c;
+  --wt-success-fg: #f7f9fc;
+
+  --wt-warning: #8a5c1d;
+  --wt-warning-soft: #f7f0e2;
+  --wt-warning-text: #704914;
+  --wt-warning-fg: #f7f9fc;
+
+  --wt-danger: #9f3e48;
+  --wt-danger-soft: #f7eaec;
+  --wt-danger-text: #822e37;
+  --wt-danger-fg: #f7f9fc;
+
+  --wt-info: #2e6d75;
+  --wt-info-soft: #e4f0f2;
+  --wt-info-text: #22545b;
+  --wt-info-fg: #f7f9fc;
+
+  --wt-chart-1: #5e81ac;
+  --wt-chart-2: #4c8c99;
+  --wt-chart-3: #688c52;
+  --wt-chart-4: #bf616a;
+  --wt-chart-5: #b48ead;
+  --wt-chart-6: #c4765e;
+  --wt-chart-grid: #d8dee9;
+}
+
+[data-theme="nordic"][data-mode="dark"] {
+  color-scheme: dark;
+  --wt-shadow-color: 15 18 24;
+
+  --wt-bg: #242933;
+  --wt-bg-subtle: #2e3440;
+  --wt-bg-muted: #3b4252;
+  --wt-surface: #2e3440;
+  --wt-surface-hover: #3b4252;
+  --wt-surface-active: #434c5e;
+  --wt-surface-raised: #363d4b;
+  --wt-overlay: rgb(22 25 32 / 0.72);
+
+  --wt-text: #eceff4;
+  --wt-text-secondary: #d8dee9;
+  --wt-text-muted: #aeb9cc;
+  --wt-text-inverse: #2e3440;
+
+  --wt-border-subtle: #3b4252;
+  --wt-border: #434c5e;
+  --wt-border-strong: #616e88;
+
+  --wt-accent: #88c0d0;
+  --wt-accent-hover: #a3d2df;
+  --wt-accent-active: #72b1c4;
+  --wt-accent-soft: rgb(136 192 208 / 0.16);
+  --wt-accent-text: #a3d2df;
+  --wt-accent-fg: #242933;
+
+  --wt-secondary: #3b4252;
+  --wt-secondary-hover: #434c5e;
+  --wt-secondary-fg: #eceff4;
+
+  --wt-input-bg: #262b36;
+  --wt-input-border: #4c566a;
+  --wt-input-border-hover: #616e88;
+  --wt-input-focus: #88c0d0;
+  --wt-placeholder: #94a1b8;
+
+  --wt-ring: #88c0d0;
+  --wt-ring-offset: #242933;
+
+  --wt-success: #a3be8c;
+  --wt-success-soft: rgb(163 190 140 / 0.16);
+  --wt-success-text: #c2d6b1;
+  --wt-success-fg: #242933;
+
+  --wt-warning: #ebcb8b;
+  --wt-warning-soft: rgb(235 203 139 / 0.16);
+  --wt-warning-text: #f3dcad;
+  --wt-warning-fg: #242933;
+
+  --wt-danger: #d97d85;
+  --wt-danger-soft: rgb(191 97 106 / 0.2);
+  --wt-danger-text: #e6a3a9;
+  --wt-danger-fg: #242933;
+
+  --wt-info: #8fbcbb;
+  --wt-info-soft: rgb(143 188 187 / 0.16);
+  --wt-info-text: #b2d4d3;
+  --wt-info-fg: #242933;
+
+  --wt-chart-1: #88c0d0;
+  --wt-chart-2: #81a1c1;
+  --wt-chart-3: #a3be8c;
+  --wt-chart-4: #ebcb8b;
+  --wt-chart-5: #b48ead;
+  --wt-chart-6: #d08770;
+  --wt-chart-grid: #3b4252;
+}

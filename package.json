@@ -1,0 +1,84 @@
+{
+  "name": "web-themes",
+  "version": "1.0.0",
+  "description": "Lightweight, framework-independent appearance and theming library with 7 light/dark color themes, 4 design styles, semantic CSS tokens, FOUC prevention, and an accessible appearance picker.",
+  "type": "module",
+  "license": "MIT",
+  "author": "OptiLabResearch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OptiLabResearch/web-themes.git"
+  },
+  "homepage": "https://github.com/OptiLabResearch/web-themes#readme",
+  "bugs": {
+    "url": "https://github.com/OptiLabResearch/web-themes/issues"
+  },
+  "keywords": [
+    "themes",
+    "theming",
+    "dark-mode",
+    "design-tokens",
+    "css-variables",
+    "appearance",
+    "web-component",
+    "accessibility",
+    "wcag",
+    "framework-agnostic"
+  ],
+  "main": "./dist/web-themes.js",
+  "module": "./dist/web-themes.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/web-themes.js",
+      "default": "./dist/web-themes.js"
+    },
+    "./init": "./dist/web-themes-init.js",
+    "./picker": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/web-themes-picker.js"
+    },
+    "./element": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/web-themes-element.js"
+    },
+    "./css": "./dist/web-themes.css",
+    "./css/core": "./dist/web-themes-core.css",
+    "./css/base": "./src/css/base.css",
+    "./css/components": "./src/css/components.css",
+    "./css/picker": "./src/css/picker.css",
+    "./css/min": "./dist/web-themes.min.css",
+    "./css/core.min": "./dist/web-themes-core.min.css",
+    "./adapters/tailwind.css": "./src/adapters/tailwind.css",
+    "./adapters/tailwind": "./src/adapters/tailwind.config.cjs",
+    "./adapters/shadcn.css": "./src/adapters/shadcn.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit:wcag": "node scripts/wcag-audit.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/showcase.mjs",
+    "test": "npm run build && npm run audit:wcag && npm run test:unit",
+    "showcase": "node scripts/serve.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": [
+    "*.css",
+    "./dist/web-themes-init.js",
+    "./dist/web-themes-element.js"
+  ]
+}

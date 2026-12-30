@@ -1,0 +1,42 @@
+/*
+ * web-themes — Optional opt-in base document styles
+ * NOT included in core.css or web-themes.css by default to avoid touching host resets.
+ * Import explicitly as `web-themes/css/base` if your app wants document defaults.
+ */
+
+html {
+  background-color: var(--wt-bg);
+  color: var(--wt-text);
+  font-family: var(--wt-font-body);
+  font-size: 16px;
+  line-height: var(--wt-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--wt-bg);
+  color: var(--wt-text);
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--wt-font-heading);
+  font-weight: var(--wt-heading-weight);
+  letter-spacing: var(--wt-heading-tracking);
+  line-height: var(--wt-heading-leading);
+  color: var(--wt-text);
+}
+
+:where(code, pre, kbd, samp) {
+  font-family: var(--wt-font-mono);
+}
+
+:where(a) {
+  color: var(--wt-accent-text);
+}
+
+:where(:focus-visible) {
+  outline: var(--wt-ring-width) solid var(--wt-ring);
+  outline-offset: var(--wt-ring-offset-width);
+}

@@ -1,0 +1,51 @@
+/*
+ * web-themes — Tailwind CSS v4 @theme adapter
+ * Import after `tailwindcss` and `web-themes/css/core`.
+ */
+
+@theme inline {
+  --color-background: var(--wt-bg);
+  --color-background-subtle: var(--wt-bg-subtle);
+  --color-background-muted: var(--wt-bg-muted);
+  --color-surface: var(--wt-surface);
+  --color-surface-hover: var(--wt-surface-hover);
+  --color-surface-raised: var(--wt-surface-raised);
+
+  --color-foreground: var(--wt-text);
+  --color-foreground-secondary: var(--wt-text-secondary);
+  --color-muted-foreground: var(--wt-text-muted);
+
+  --color-border: var(--wt-border);
+  --color-border-subtle: var(--wt-border-subtle);
+  --color-border-strong: var(--wt-border-strong);
+
+  --color-primary: var(--wt-accent);
+  --color-primary-hover: var(--wt-accent-hover);
+  --color-primary-foreground: var(--wt-accent-fg);
+  --color-primary-soft: var(--wt-accent-soft);
+
+  --color-secondary: var(--wt-secondary);
+  --color-secondary-foreground: var(--wt-secondary-fg);
+
+  --color-success: var(--wt-success);
+  --color-warning: var(--wt-warning);
+  --color-danger: var(--wt-danger);
+  --color-info: var(--wt-info);
+
+  --color-ring: var(--wt-ring);
+
+  --color-chart-1: var(--wt-chart-1);
+  --color-chart-2: var(--wt-chart-2);
+  --color-chart-3: var(--wt-chart-3);
+  --color-chart-4: var(--wt-chart-4);
+  --color-chart-5: var(--wt-chart-5);
+  --color-chart-6: var(--wt-chart-6);
+
+  --font-sans: var(--wt-font-body);
+  --font-serif: var(--wt-font-serif);
+  --font-mono: var(--wt-font-mono);
+
+  --radius-card: var(--wt-card-radius);
+  --radius-btn: var(--wt-btn-radius);
+  --radius-input: var(--wt-input-radius);
+}

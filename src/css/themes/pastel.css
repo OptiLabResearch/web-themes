@@ -1,0 +1,148 @@
+/*
+ * Theme: Pastel
+ * Soft palette inspired by Catppuccin Latte & Mocha (MIT License).
+ * https://github.com/catppuccin/catppuccin
+ */
+
+[data-theme="pastel"] {
+  color-scheme: light;
+  --wt-shadow-color: 76 79 105;
+
+  --wt-bg: #eff1f5;
+  --wt-bg-subtle: #e6e9ef;
+  --wt-bg-muted: #dce0e8;
+  --wt-surface: #fafbfe;
+  --wt-surface-hover: #eef0f6;
+  --wt-surface-active: #e6e9ef;
+  --wt-surface-raised: #ffffff;
+  --wt-overlay: rgb(76 79 105 / 0.42);
+
+  --wt-text: #383a52;
+  --wt-text-secondary: #4c4f69;
+  --wt-text-muted: #5c5f77;
+  --wt-text-inverse: #eff1f5;
+
+  --wt-border-subtle: #dce0e8;
+  --wt-border: #ccd0da;
+  --wt-border-strong: #9ca0b0;
+
+  /* Catppuccin Latte Mauve adjusted slightly for WCAG AA text contrast */
+  --wt-accent: #7428d4;
+  --wt-accent-hover: #5e1eb0;
+  --wt-accent-active: #4c1890;
+  --wt-accent-soft: #efe8fc;
+  --wt-accent-text: #5e1eb0;
+  --wt-accent-fg: #ffffff;
+
+  --wt-secondary: #e6e9ef;
+  --wt-secondary-hover: #dce0e8;
+  --wt-secondary-fg: #383a52;
+
+  --wt-input-bg: #ffffff;
+  --wt-input-border: #bcc0cc;
+  --wt-input-border-hover: #8c8fa1;
+  --wt-input-focus: #7428d4;
+  --wt-placeholder: #656880;
+
+  --wt-ring: #8839ef;
+  --wt-ring-offset: #eff1f5;
+
+  --wt-success: #2b7a1b;
+  --wt-success-soft: #e6f4e2;
+  --wt-success-text: #226115;
+  --wt-success-fg: #ffffff;
+
+  --wt-warning: #945c0c;
+  --wt-warning-soft: #faf0e0;
+  --wt-warning-text: #764808;
+  --wt-warning-fg: #ffffff;
+
+  --wt-danger: #c00d34;
+  --wt-danger-soft: #fbe6eb;
+  --wt-danger-text: #9c0a2a;
+  --wt-danger-fg: #ffffff;
+
+  --wt-info: #1655d1;
+  --wt-info-soft: #e6eefc;
+  --wt-info-text: #1144ab;
+  --wt-info-fg: #ffffff;
+
+  --wt-chart-1: #8839ef;
+  --wt-chart-2: #1e66f5;
+  --wt-chart-3: #179299;
+  --wt-chart-4: #40a02b;
+  --wt-chart-5: #df8e1d;
+  --wt-chart-6: #d20f39;
+  --wt-chart-grid: #dce0e8;
+}
+
+[data-theme="pastel"][data-mode="dark"] {
+  color-scheme: dark;
+  --wt-shadow-color: 17 17 27;
+
+  --wt-bg: #1e1e2e;
+  --wt-bg-subtle: #181825;
+  --wt-bg-muted: #313244;
+  --wt-surface: #252638;
+  --wt-surface-hover: #2f3045;
+  --wt-surface-active: #3a3c54;
+  --wt-surface-raised: #2b2c40;
+  --wt-overlay: rgb(17 17 27 / 0.72);
+
+  --wt-text: #cdd6f4;
+  --wt-text-secondary: #bac2de;
+  --wt-text-muted: #a6adc8;
+  --wt-text-inverse: #1e1e2e;
+
+  --wt-border-subtle: #313244;
+  --wt-border: #45475a;
+  --wt-border-strong: #585b70;
+
+  --wt-accent: #cba6f7;
+  --wt-accent-hover: #dcc2fa;
+  --wt-accent-active: #b58cf2;
+  --wt-accent-soft: rgb(203 166 247 / 0.16);
+  --wt-accent-text: #dcc2fa;
+  --wt-accent-fg: #181825;
+
+  --wt-secondary: #313244;
+  --wt-secondary-hover: #45475a;
+  --wt-secondary-fg: #cdd6f4;
+
+  --wt-input-bg: #181825;
+  --wt-input-border: #45475a;
+  --wt-input-border-hover: #585b70;
+  --wt-input-focus: #cba6f7;
+  --wt-placeholder: #9399b2;
+
+  --wt-ring: #cba6f7;
+  --wt-ring-offset: #1e1e2e;
+
+  --wt-success: #a6e3a1;
+  --wt-success-soft: rgb(166 227 161 / 0.16);
+  --wt-success-text: #c2ecc0;
+  --wt-success-fg: #181825;
+
+  --wt-warning: #f9e2af;
+  --wt-warning-soft: rgb(249 226 175 / 0.16);
+  --wt-warning-text: #fcedc9;
+  --wt-warning-fg: #181825;
+
+  --wt-danger: #f38ba8;
+  --wt-danger-soft: rgb(243 139 168 / 0.16);
+  --wt-danger-text: #f8b3c6;
+  --wt-danger-fg: #181825;
+
+  --wt-info: #89b4fa;
+  --wt-info-soft: rgb(137 180 250 / 0.16);
+  --wt-info-text: #b4d0fc;
+  --wt-info-fg: #181825;
+
+  --wt-chart-1: #cba6f7;
+  --wt-chart-2: #89b4fa;
+  --wt-chart-3: #94e2d5;
+  --wt-chart-4: #a6e3a1;
+  --wt-chart-5: #f9e2af;
+  --wt-chart-6: #f38ba8;
+  --wt-chart-grid: #313244;
+}

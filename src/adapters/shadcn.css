@@ -1,0 +1,34 @@
+/*
+ * web-themes — shadcn/ui CSS custom property bridge
+ * Maps semantic --wt-* tokens to the variable names expected by shadcn/ui components.
+ * Safe to import alongside `web-themes/css/core`.
+ */
+
+:root,
+[data-theme] {
+  --background: var(--wt-bg);
+  --foreground: var(--wt-text);
+  --card: var(--wt-surface);
+  --card-foreground: var(--wt-text);
+  --popover: var(--wt-surface-raised);
+  --popover-foreground: var(--wt-text);
+  --primary: var(--wt-accent);
+  --primary-foreground: var(--wt-accent-fg);
+  --secondary: var(--wt-secondary);
+  --secondary-foreground: var(--wt-secondary-fg);
+  --muted: var(--wt-bg-muted);
+  --muted-foreground: var(--wt-text-muted);
+  --accent: var(--wt-accent-soft);
+  --accent-foreground: var(--wt-accent-text);
+  --destructive: var(--wt-danger);
+  --destructive-foreground: var(--wt-danger-fg);
+  --border: var(--wt-border);
+  --input: var(--wt-input-border);
+  --ring: var(--wt-ring);
+  --radius: var(--wt-card-radius);
+  --chart-1: var(--wt-chart-1);
+  --chart-2: var(--wt-chart-2);
+  --chart-3: var(--wt-chart-3);
+  --chart-4: var(--wt-chart-4);
+  --chart-5: var(--wt-chart-5);
+}

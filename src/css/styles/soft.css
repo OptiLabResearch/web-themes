@@ -1,0 +1,31 @@
+/*
+ * Design Style: Soft
+ * Larger border radii, gentle diffuse shadows, relaxed comfortable spacing.
+ */
+
+[data-style="soft"] {
+  --wt-font-heading: var(--wt-font-sans);
+  --wt-font-body: var(--wt-font-sans);
+  --wt-heading-weight: 650;
+  --wt-heading-tracking: -0.02em;
+  --wt-heading-leading: 1.24;
+
+  --wt-card-padding: 1.5rem;
+  --wt-control-height: 2.625rem;
+  --wt-control-height-sm: 2.125rem;
+  --wt-control-height-lg: 3rem;
+  --wt-control-px: 1.125rem;
+  --wt-section-gap: 1.75rem;
+  --wt-grid-gap: 1.25rem;
+
+  --wt-card-radius: 1.25rem;
+  --wt-btn-radius: 9999px;
+  --wt-input-radius: 0.875rem;
+  --wt-badge-radius: 9999px;
+  --wt-popover-radius: 1.25rem;
+
+  --wt-card-border-width: 1px;
+  --wt-card-shadow: var(--wt-shadow-md);
+  --wt-btn-shadow: var(--wt-shadow-xs);
+  --wt-popover-shadow: var(--wt-shadow-lg);
+}

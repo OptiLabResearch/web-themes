@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="forest" data-mode="system" data-style="soft">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-themes — Flask Example</title>
+  <script
+    src="{{ url_for('web_themes_asset', filename='web-themes-init.js') }}"
+    data-namespace="flask-demo"
+    data-default-theme="forest"
+    data-default-style="soft"
+  ></script>
+  <link rel="stylesheet" href="{{ url_for('web_themes_asset', filename='web-themes.min.css') }}" />
+</head>
+<body style="margin:0; background:var(--wt-bg); color:var(--wt-text); font-family:var(--wt-font-body);">
+  <main style="max-width:42rem; margin:3rem auto; padding:0 1.25rem;">
+    <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <h1 style="margin:0; font-family:var(--wt-font-heading);">Flask App</h1>
+      <wt-appearance-picker
+        show-label
+        namespace="flask-demo"
+        default-theme="forest"
+        default-style="soft"
+      ></wt-appearance-picker>
+    </header>
+    <section class="wt-card">
+      <h2 class="wt-card-title">Self-hosted distribution</h2>
+      <p class="wt-card-desc">No Node.js build step required on the Python server.</p>
+    </section>
+  </main>
+  <script type="module" src="{{ url_for('web_themes_asset', filename='web-themes-element.js') }}"></script>
+</body>
+</html>

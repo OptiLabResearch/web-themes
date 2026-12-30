@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build bundles
+        run: npm run build
+      - name: Verify WCAG 2.2 AA contrast (all 14 palettes)
+        run: npm run audit:wcag
+      - name: Run unit tests
+        run: npm run test:unit
+      - name: Check package pack dry-run
+        run: npm pack --dry-run
