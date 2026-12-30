@@ -2,6 +2,13 @@
 
 All notable changes to `web-themes` follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- The appearance picker and its trigger now follow Light mode even when the
+  operating system prefers dark mode.
+- High Contrast spans the full theme row, and the Close button stays visible
+  while the picker options scroll.
+
 ## [1.1.0] - 2026-12-30
 
 - Appearance changes and resets now update other open tabs on the same origin

@@ -37,8 +37,8 @@ function write(filePath, content) {
 
 /**
  * Automatically mirror every [data-mode="dark"] block into an equivalent
- * @media (prefers-color-scheme: dark) rule for :not([data-mode="light"])
- * so pure-CSS consumers get automatic OS dark mode even with JS disabled.
+ * @media (prefers-color-scheme: dark) rule on the same theme scope.
+ * Bare mode selectors need an explicit scope so descendants inherit tokens.
  */
 function addSystemMediaParity(css) {
   const blocks = [];
@@ -51,7 +51,9 @@ function addSystemMediaParity(css) {
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
-      .map((s) => s.replace(/\[data-mode="dark"\]/g, ':not([data-mode="light"])'));
+      .flatMap((selector) => selector === '[data-mode="dark"]'
+        ? [':root:not([data-mode="light"])', '[data-mode="system"]']
+        : [selector.replace(/\[data-mode="dark"\]/g, ':not([data-mode="light"])')]);
     const uniqueSelectors = Array.from(new Set(selectors));
     blocks.push(`${uniqueSelectors.join(',\n')} {\n  ${body}\n}`);
   }

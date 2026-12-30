@@ -271,7 +271,37 @@ try {
   }
   await mPage.locator('wt-appearance-picker').locator('.wt-picker-trigger').click();
   await mPage.waitForTimeout(120);
-  await mPage.locator('wt-appearance-picker').locator('.wt-picker-panel').evaluate((el) => {
+  const mobilePicker = mPage.locator('wt-appearance-picker');
+  const pickerColors = () => mobilePicker.evaluate((host) => {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const panel = host.shadowRoot.querySelector('.wt-picker-panel');
+    const trigger = host.shadowRoot.querySelector('.wt-picker-trigger');
+    return {
+      expectedPanel: rootStyle.getPropertyValue('--wt-surface-raised').trim(),
+      expectedTrigger: rootStyle.getPropertyValue('--wt-surface').trim(),
+      panel: getComputedStyle(panel).getPropertyValue('--wt-surface-raised').trim(),
+      trigger: getComputedStyle(trigger).getPropertyValue('--wt-surface').trim(),
+    };
+  });
+  const darkColors = await pickerColors();
+  await mPage.getByRole('radio', { name: 'Light', exact: true }).click();
+  const lightColors = await pickerColors();
+  assert.equal(lightColors.panel, lightColors.expectedPanel);
+  assert.equal(lightColors.trigger, lightColors.expectedTrigger);
+  assert.notEqual(lightColors.panel, darkColors.panel);
+  assert.notEqual(lightColors.trigger, darkColors.trigger);
+  await mPage.getByRole('radio', { name: 'Dark', exact: true }).click();
+  const pickerBody = mPage.locator('wt-appearance-picker').locator('.wt-picker-body');
+  await mPage.setViewportSize({ width: 390, height: 540 });
+  const closePicker = mPage.getByRole('button', { name: 'Close appearance settings' });
+  const closePosition = await closePicker.boundingBox();
+  await mPage.getByRole('button', { name: 'Reset to default' }).focus();
+  assert(await pickerBody.evaluate((el) => el.scrollTop > 0));
+  assert.deepEqual(await closePicker.boundingBox(), closePosition);
+  assert(await mPage.getByRole('radio', { name: 'High Contrast' }).evaluate((el) =>
+    Math.abs(el.getBoundingClientRect().width - el.parentElement.getBoundingClientRect().width) < 1));
+  await mPage.setViewportSize({ width: 390, height: 844 });
+  await pickerBody.evaluate((el) => {
     el.scrollTop = 0;
   });
   await mPage.screenshot({ path: path.join(assetsDir, 'showcase-mobile-sheet.png'), fullPage: false });

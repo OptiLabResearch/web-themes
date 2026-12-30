@@ -159,7 +159,8 @@
 
 /* Auto-generated system preference parity */
 @media (prefers-color-scheme: dark) {
-:not([data-mode="light"]),
+:root:not([data-mode="light"]),
+[data-mode="system"],
 [data-theme="default"]:not([data-mode="light"]) {
   color-scheme: dark;
   --wt-shadow-color: 2 6 23;

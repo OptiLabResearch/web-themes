@@ -90,6 +90,10 @@ export function mountAppearancePicker(container, options = {}) {
   header.append(title, closeBtn);
   panel.appendChild(header);
 
+  const body = doc.createElement('div');
+  body.className = 'wt-picker-body';
+  panel.appendChild(body);
+
   // Mode section
   const modeSection = doc.createElement('div');
   modeSection.className = 'wt-picker-section';
@@ -102,7 +106,7 @@ export function mountAppearancePicker(container, options = {}) {
   modeGroup.setAttribute('role', 'radiogroup');
   modeGroup.setAttribute('aria-labelledby', modeLabel.id);
   modeSection.append(modeLabel, modeGroup);
-  panel.appendChild(modeSection);
+  body.appendChild(modeSection);
 
   // Theme section
   const themeSection = doc.createElement('div');
@@ -116,7 +120,7 @@ export function mountAppearancePicker(container, options = {}) {
   themeGroup.setAttribute('role', 'radiogroup');
   themeGroup.setAttribute('aria-labelledby', themeLabel.id);
   themeSection.append(themeLabel, themeGroup);
-  panel.appendChild(themeSection);
+  body.appendChild(themeSection);
 
   // Style section
   const styleSection = doc.createElement('div');
@@ -130,7 +134,7 @@ export function mountAppearancePicker(container, options = {}) {
   styleGroup.setAttribute('role', 'radiogroup');
   styleGroup.setAttribute('aria-labelledby', styleLabel.id);
   styleSection.append(styleLabel, styleGroup);
-  panel.appendChild(styleSection);
+  body.appendChild(styleSection);
 
   // Footer
   const footer = doc.createElement('div');
@@ -143,7 +147,7 @@ export function mountAppearancePicker(container, options = {}) {
   statusEl.className = 'wt-picker-status';
   statusEl.setAttribute('aria-live', 'polite');
   footer.append(resetBtn, statusEl);
-  panel.appendChild(footer);
+  body.appendChild(footer);
 
   rootEl.append(trigger, backdrop, panel);
   container.appendChild(rootEl);
