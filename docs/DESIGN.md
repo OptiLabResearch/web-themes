@@ -8,7 +8,7 @@
 ## Token Source & Measured Contrast
 - **Single source of truth:** `src/css/tokens.css`, `src/css/themes/*.css`, and `src/css/styles/*.css` (built into `dist/` with auto-generated `@media (prefers-color-scheme: dark)` parity).
 - **Schema version:** `--wt-schema-version: 1` (`data-wt-schema="1"`).
-- **Contrast verification:** `npm run audit:wcag` checks normal text (`≥ 4.5:1`), status/button foregrounds (`≥ 4.5:1`), placeholder (`≥ 3.0:1`), focus ring (`≥ 3.0:1`), and input borders across all 7 themes × 2 modes (14 palettes).
+- **Contrast verification:** `npm run audit:wcag` checks normal text (`≥ 4.5:1`), status/button foregrounds (`≥ 4.5:1`), placeholder text (`≥ 4.5:1`), focus ring (`≥ 3.0:1`), and default and hovered input boundaries on surfaces (`≥ 3.0:1`) across all 7 themes × 2 modes (14 palettes).
 
 ## Typography & Spacing
 - **System font stacks only (zero external licenses or network calls):**

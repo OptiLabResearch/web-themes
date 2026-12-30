@@ -62,6 +62,70 @@ function createFakeMatchMedia(initialDark = false) {
   return fn;
 }
 
+test('follows only the configured localStorage key without writing it back', (t) => {
+  const key = 'fixture:preferences';
+  const storage = createMemoryStorage();
+  const fakeWindow = Object.assign(new EventTarget(), { localStorage: storage });
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: fakeWindow });
+  t.after(() => {
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else delete globalThis.window;
+  });
+  const fireStorage = (eventKey = key, storageArea = storage) => {
+    fakeWindow.dispatchEvent(Object.assign(new Event('storage'), {
+      key: eventKey,
+      storageArea,
+      newValue: 'stale event payload',
+    }));
+  };
+
+  const options = {
+    storage,
+    storageKey: key,
+    themes: ['default', 'paper'],
+    defaults: { theme: 'paper', mode: 'system', style: 'editorial' },
+    matchMedia: createFakeMatchMedia(true),
+  };
+  const controller = createAppearanceController(options);
+  const optedOut = createAppearanceController({ ...options, listenStorage: false });
+  const isolated = createAppearanceController({ ...options, storage: createMemoryStorage() });
+  t.after(() => [controller, optedOut, isolated].forEach((item) => item.destroy()));
+  const changes = [];
+  controller.subscribe((state) => changes.push(state.reason));
+
+  const raw = JSON.stringify({ theme: 'graphite', mode: 'light', style: 'soft' });
+  storage.setItem(key, raw);
+  fireStorage('another-app:preferences');
+  fireStorage(key, createMemoryStorage());
+  assert.deepEqual(changes, []);
+  fireStorage();
+  fireStorage();
+  const state = controller.getState();
+  assert.deepEqual([state.theme, state.mode, state.resolvedMode, state.style], ['paper', 'light', 'light', 'soft']);
+  assert.equal(storage.getItem(key), raw);
+  assert.equal(optedOut.getState().mode, 'system');
+  assert.equal(isolated.getState().mode, 'system');
+  assert.deepEqual(changes, ['update']);
+
+  storage.setItem(key, '{');
+  fireStorage();
+  assert.equal(controller.getState().resolvedMode, 'dark');
+  assert.equal(controller.getState().style, 'editorial');
+  storage.setItem(key, raw);
+  fireStorage();
+  storage.removeItem(key);
+  fireStorage(null);
+  assert.equal(controller.getState().mode, 'system');
+  assert.equal(storage.getItem(key), null);
+
+  controller.destroy();
+  storage.setItem(key, raw);
+  fireStorage();
+  assert.equal(controller.getState().mode, 'system');
+  assert.deepEqual(changes, ['update', 'update', 'update', 'update']);
+});
+
 test('schema registry exposes 7 themes, 3 modes, and 4 styles', () => {
   assert.equal(SCHEMA_VERSION, 1);
   assert.equal(THEMES.length, 7);

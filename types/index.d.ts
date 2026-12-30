@@ -62,6 +62,8 @@ export interface AppearanceOptions {
   styles?: DesignStyleId[];
   defaults?: Partial<Pick<AppearancePreferences, 'theme' | 'mode' | 'style'>>;
   listenSystem?: boolean;
+  /** Follow changes to the same preference key in other tabs. Defaults to true for localStorage. */
+  listenStorage?: boolean;
 }
 
 export type AppearanceListener = (event: AppearanceChangeEvent) => void;

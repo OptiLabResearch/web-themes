@@ -4,13 +4,13 @@
  * Tests all 56 combinations, keyboard navigation, persistence, mobile sheet,
  * forced-colors, reduced-motion, and captures real PNG screenshots into docs/assets/.
  *
- * Uses installed playwright-core or system playwright, or CDP against cached Chromium.
+ * Uses locally installed Playwright and Chromium.
  */
-import http from 'node:http';
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createShowcaseServer } from '../../scripts/serve.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..', '..');
@@ -25,67 +25,26 @@ try {
   try {
     playwright = await import('playwright-core');
   } catch {
-    const tmpPw = '/tmp/pw-runner/node_modules/playwright-core/index.mjs';
-    if (fs.existsSync(tmpPw)) {
-      playwright = await import(tmpPw);
-    } else {
-      console.log('Installing temporary playwright-core into /tmp/pw-runner (not added to repo)...');
-      execSync('mkdir -p /tmp/pw-runner && npm --prefix /tmp/pw-runner install --no-save playwright-core', {
-        stdio: 'inherit',
-      });
-      playwright = await import(tmpPw);
-    }
+    throw new Error('Install Playwright locally before running the browser suite.');
   }
 }
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-};
-
-const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-  if (urlPath === '/') {
-    res.writeHead(302, { Location: '/showcase/' });
-    res.end();
-    return;
-  }
-  const resolved = path.normalize(path.join(rootDir, urlPath));
-  if (!resolved.startsWith(rootDir)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-  const target = fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()
-    ? path.join(resolved, 'index.html')
-    : resolved;
-  if (!fs.existsSync(target)) {
-    res.writeHead(404);
-    res.end('Not found');
-    return;
-  }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
-  fs.createReadStream(target).pipe(res);
-});
-
+const server = createShowcaseServer();
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const { port } = server.address();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 // Locate cached Chromium binary
-let executablePath;
+let executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 const pwCache = path.join(process.env.HOME || '', '.cache', 'ms-playwright');
-if (fs.existsSync(pwCache)) {
-  const dirs = fs.readdirSync(pwCache).filter((d) => d.startsWith('chromium-')).sort().reverse();
+if (!executablePath && fs.existsSync(pwCache)) {
+  const dirs = fs.readdirSync(pwCache).filter((d) => /^chromium-\d+$/.test(d))
+    .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)));
   for (const d of dirs) {
-    const candidate = path.join(pwCache, d, 'chrome-linux64', 'chrome');
-    const candidateAlt = path.join(pwCache, d, 'chrome-linux', 'chrome');
-    if (fs.existsSync(candidate)) { executablePath = candidate; break; }
-    if (fs.existsSync(candidateAlt)) { executablePath = candidateAlt; break; }
+    const folders = process.arch === 'arm64' ? ['chrome-linux-arm64'] : ['chrome-linux64', 'chrome-linux'];
+    const candidates = folders.map((folder) => path.join(pwCache, d, folder, 'chrome'));
+    executablePath = candidates.find((candidate) => fs.existsSync(candidate));
+    if (executablePath) break;
   }
 }
 
@@ -100,12 +59,20 @@ const pageErrors = [];
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 820 }, colorScheme: 'light' });
   const page = await context.newPage();
+  const outboundRequests = [];
+  context.on('request', (request) => {
+    if (new URL(request.url()).origin !== baseUrl) outboundRequests.push(request.resourceType());
+  });
   page.on('console', (msg) => {
     if (msg.type() === 'error') consoleErrors.push(msg.text());
   });
   page.on('pageerror', (err) => pageErrors.push(String(err)));
 
-  await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  const response = await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  assert.equal(response.headers()['x-robots-tag'], 'noindex, nofollow');
+  const privateRoute = await context.request.head(`${baseUrl}/STATUS.md`);
+  assert.equal(privateRoute.status(), 404);
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), []);
 
   // Capture default light screenshot
   await page.screenshot({ path: path.join(assetsDir, 'showcase-default-light.png'), fullPage: false });
@@ -157,6 +124,51 @@ try {
   await page.waitForTimeout(80);
   await page.screenshot({ path: path.join(assetsDir, 'showcase-paper-editorial.png'), fullPage: false });
 
+  // Paste the generated snippet into a clean, buildless page.
+  await page.click('button[data-mode-btn="dark"]');
+  await page.click('#open-demo-dialog');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.click('#copy-snippet-btn');
+  await page.waitForFunction(() =>
+    document.getElementById('snippet-feedback').textContent === 'Snippet copied to clipboard.');
+  const snippet = await page.evaluate(() => navigator.clipboard.readText());
+  const pastedPage = await browser.newPage({ colorScheme: 'light' });
+  try {
+    await pastedPage.route('**/pasted.html', (route) =>
+      route.fulfill({ contentType: 'text/html', body: snippet }));
+    await pastedPage.route('**/vendor/*', (route) =>
+      route.fulfill({ path: path.join(rootDir, 'dist', path.basename(route.request().url())) }));
+
+    const readAppearance = () => pastedPage.locator('html').evaluate(({ dataset }) =>
+      [dataset.theme, dataset.mode, dataset.resolvedMode, dataset.style]);
+    const pickerModule = '**/vendor/web-themes-element.js';
+    await pastedPage.route(pickerModule, (route) => route.abort());
+    await pastedPage.goto(`${baseUrl}/pasted.html`);
+    assert.deepEqual(await readAppearance(), ['paper', 'dark', 'dark', 'editorial']);
+
+    await pastedPage.unroute(pickerModule);
+    await pastedPage.reload();
+    await pastedPage.getByRole('button', { name: 'Appearance' }).click();
+    assert.deepEqual(await readAppearance(), ['paper', 'dark', 'dark', 'editorial']);
+    await pastedPage.getByRole('radio', { name: 'Light', exact: true }).click({ timeout: 5000 });
+    assert.deepEqual(await readAppearance(), ['paper', 'light', 'light', 'editorial']);
+  } finally {
+    await pastedPage.close();
+  }
+  await page.click('#close-demo-dialog');
+  console.log('✓ Verified pasted appearance defaults before and after the picker mounts.');
+
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.click('#open-demo-dialog');
+  await page.click('#copy-snippet-btn');
+  assert.match(await page.locator('#snippet-feedback').textContent(), /Copy the HTML manually/i);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'snippet-preview');
+  await page.click('#close-demo-dialog');
+  const themeButton = page.locator('button[data-theme-btn="forest"]');
+  await themeButton.press('Enter');
+  assert.equal(await themeButton.getAttribute('aria-pressed'), 'true');
+  assert.equal(await themeButton.evaluate((button) => button === document.activeElement), true);
+
   // Capture Nordic Dark Modern with picker open
   await page.click('button[data-theme-btn="nordic"]');
   await page.click('button[data-mode-btn="dark"]');
@@ -186,6 +198,33 @@ try {
   }
   console.log('✓ Verified localStorage persistence & FOUC init script across reload.');
 
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['web-themes:preferences']);
+  const secondTab = await context.newPage();
+  try {
+    await secondTab.goto(baseUrl);
+    await page.click('button[data-theme-btn="forest"]');
+    await secondTab.waitForFunction(() => document.documentElement.dataset.theme === 'forest', null, { timeout: 5000 });
+    const picker = secondTab.getByRole('button', { name: 'Appearance' });
+    await picker.click();
+    assert.equal(await secondTab.getByRole('radio', { name: 'Forest' }).getAttribute('aria-checked'), 'true');
+
+    await page.getByRole('button', { name: 'Appearance' }).click();
+    await page.getByRole('button', { name: 'Reset to default' }).click();
+    await secondTab.waitForFunction(() => document.documentElement.dataset.theme === 'default', null, { timeout: 5000 });
+    assert.equal(await secondTab.getByRole('radio', { name: 'Default', exact: true }).getAttribute('aria-checked'), 'true');
+  } finally {
+    await secondTab.close();
+  }
+  console.log('✓ Verified live cross-tab appearance changes and reset in the open picker.');
+
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), []);
+  assert.deepEqual(await context.cookies(), []);
+  assert.deepEqual(await page.evaluate(async () => [
+    sessionStorage.length,
+    (await indexedDB.databases()).length,
+    (await navigator.serviceWorker.getRegistrations()).length,
+  ]), [0, 0, 0]);
+
   // Verify vanilla example loads cleanly
   await page.goto(`${baseUrl}/examples/vanilla/index.html`, { waitUntil: 'networkidle' });
   const vanillaTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
@@ -209,6 +248,19 @@ try {
   const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
   const mPage = await mobileCtx.newPage();
   await mPage.goto(baseUrl, { waitUntil: 'networkidle' });
+  const menuToggle = mPage.getByRole('button', { name: 'Toggle navigation' });
+  await mPage.keyboard.press('Tab');
+  await mPage.keyboard.press('Tab');
+  assert.equal(await mPage.evaluate(() => document.activeElement.id), 'menu-toggle');
+  await mPage.keyboard.press('Enter');
+  assert.equal(await menuToggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(await mPage.evaluate(() => document.activeElement.id), 'menu-close');
+  await mPage.keyboard.press('Escape');
+  assert.equal(await menuToggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(await mPage.evaluate(() => document.activeElement.id), 'menu-toggle');
+  await mPage.setViewportSize({ width: 320, height: 700 });
+  assert.equal(await mPage.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await mPage.setViewportSize({ width: 390, height: 844 });
   await mPage.click('button[data-theme-btn="pastel"]');
   await mPage.click('button[data-mode-btn="dark"]');
   await mPage.click('button[data-style-btn="soft"]');
@@ -225,6 +277,9 @@ try {
   await mPage.screenshot({ path: path.join(assetsDir, 'showcase-mobile-sheet.png'), fullPage: false });
   await mobileCtx.close();
   console.log('✓ Verified mobile responsive layout and bottom sheet picker.');
+
+  assert.deepEqual(outboundRequests, []);
+  console.log('✓ Verified preference-only browser storage, reset, local requests and preview indexing safeguards.');
 
   if (consoleErrors.length > 0 || pageErrors.length > 0) {
     throw new Error(`Browser errors detected:\nConsole: ${consoleErrors.join('\n')}\nPage: ${pageErrors.join('\n')}`);

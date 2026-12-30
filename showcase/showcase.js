@@ -16,6 +16,7 @@ const swatchGrid = document.getElementById('swatch-grid');
 const snippetPreview = document.getElementById('snippet-preview');
 const demoDialog = document.getElementById('demo-dialog');
 const feedback = document.getElementById('action-feedback');
+const snippetFeedback = document.getElementById('snippet-feedback');
 
 const TOKEN_LIST = [
   '--wt-bg',
@@ -39,19 +40,34 @@ function cap(s) {
 }
 
 function buildSnippet(state) {
-  return `<html data-theme="${state.theme}" data-mode="${state.mode}" data-style="${state.style}">
+  return `<!doctype html>
+<html lang="en" data-theme="${state.theme}" data-mode="${state.mode}" data-style="${state.style}">
 <head>
-  <script src="/vendor/web-themes-init.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>My app</title>
+  <script src="/vendor/web-themes-init.js"
+    data-namespace="my-app"
+    data-default-theme="${state.theme}"
+    data-default-mode="${state.mode}"
+    data-default-style="${state.style}"></script>
   <link rel="stylesheet" href="/vendor/web-themes.min.css" />
 </head>
 <body>
-  <wt-appearance-picker show-label></wt-appearance-picker>
+  <wt-appearance-picker show-label align="left" namespace="my-app"
+    default-theme="${state.theme}" default-mode="${state.mode}"
+    default-style="${state.style}"></wt-appearance-picker>
   <script type="module" src="/vendor/web-themes-element.js"></script>
 </body>
 </html>`;
 }
 
 function renderQuickControls(state) {
+  const focused = document.activeElement;
+  const focusedGroup = [quickThemes, quickModes, quickStyles].find((group) => group.contains(focused));
+  const focusedIndex = focusedGroup && Array.from(focusedGroup.children).indexOf(focused);
+
   quickThemes.innerHTML = '';
   for (const t of THEMES) {
     const btn = document.createElement('button');
@@ -96,6 +112,7 @@ function renderQuickControls(state) {
   activePill.textContent = `${state.theme} · ${state.resolvedMode} · ${state.style}`;
   sidebarSummary.textContent = `${themeName} · ${cap(state.mode)} · ${styleName}`;
   snippetPreview.textContent = buildSnippet(state);
+  focusedGroup?.children[focusedIndex]?.focus({ preventScroll: true });
 }
 
 function renderSwatches() {
@@ -145,6 +162,8 @@ document.getElementById('randomize-combo').addEventListener('click', () => {
 
 // Dialog
 function openDialog() {
+  if (demoDialog.open) return;
+  snippetFeedback.textContent = '';
   if (typeof demoDialog.showModal === 'function') demoDialog.showModal();
   else demoDialog.setAttribute('open', '');
 }
@@ -157,9 +176,11 @@ async function copySnippet() {
   const text = buildSnippet(controller.getState());
   try {
     await navigator.clipboard.writeText(text);
-    feedback.textContent = 'Snippet copied to clipboard.';
+    (demoDialog.open ? snippetFeedback : feedback).textContent = 'Snippet copied to clipboard.';
   } catch {
-    feedback.textContent = 'Ready to copy from the dialog.';
+    openDialog();
+    snippetPreview.focus();
+    snippetFeedback.textContent = 'Clipboard unavailable. Select and copy the HTML manually.';
   }
 }
 
@@ -185,19 +206,56 @@ document.querySelectorAll('.demo-menu-item').forEach((btn) => {
 const sidebar = document.getElementById('sidebar');
 const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 const menuToggle = document.getElementById('menu-toggle');
+const menuClose = document.getElementById('menu-close');
+const skipLink = document.querySelector('.skip-link');
+const mainWrap = document.querySelector('.main-wrap');
+const mobileLayout = window.matchMedia('(max-width: 820px)');
 
 function setSidebarOpen(open) {
   sidebar.classList.toggle('is-open', open);
   sidebarBackdrop.hidden = !open;
   menuToggle.setAttribute('aria-expanded', String(open));
+  sidebar.setAttribute('role', open ? 'dialog' : 'complementary');
+  if (open) sidebar.setAttribute('aria-modal', 'true');
+  else sidebar.removeAttribute('aria-modal');
+  skipLink.inert = open;
+  mainWrap.inert = open;
 }
 
-menuToggle.addEventListener('click', () => setSidebarOpen(!sidebar.classList.contains('is-open')));
-sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+function closeSidebar() {
+  setSidebarOpen(false);
+  menuToggle.focus({ preventScroll: true });
+}
+
+menuToggle.addEventListener('click', () => {
+  setSidebarOpen(true);
+  menuClose.focus({ preventScroll: true });
+});
+menuClose.addEventListener('click', closeSidebar);
+sidebarBackdrop.addEventListener('click', closeSidebar);
+sidebar.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
+    event.preventDefault();
+    closeSidebar();
+  }
+});
+mobileLayout.addEventListener('change', () => {
+  if (!mobileLayout.matches && sidebar.classList.contains('is-open')) {
+    setSidebarOpen(false);
+    sidebar.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+  } else if (mobileLayout.matches && sidebar.contains(document.activeElement)) {
+    menuToggle.focus({ preventScroll: true });
+  }
+});
 sidebar.querySelectorAll('a').forEach((a) => {
   a.addEventListener('click', () => {
     sidebar.querySelectorAll('a').forEach((el) => el.removeAttribute('aria-current'));
     a.setAttribute('aria-current', 'page');
-    setSidebarOpen(false);
+    if (sidebar.classList.contains('is-open')) {
+      setSidebarOpen(false);
+      const section = document.getElementById(a.hash.slice(1));
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
   });
 });

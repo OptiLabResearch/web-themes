@@ -4,10 +4,10 @@ Framework-independent appearance & theming library (`--wt-*` semantic tokens, 7 
 
 ## Commands
 - `npm run build` — bundle CSS/JS into `dist/` (zero dependencies)
-- `npm run audit:wcag` — verify 224 WCAG 2.2 AA contrast pairs across 14 palettes
+- `npm run audit:wcag` — verify 238 WCAG 2.2 AA contrast pairs across 14 palettes
 - `npm run test:unit` — run `node --test tests/unit/*.test.mjs`
 - `npm test` — build + WCAG audit + unit tests
-- `npm run test:e2e` — Playwright verification (all 56 combos, mobile, reduced-motion, forced-colors) + screenshots
+- `npm run test:e2e` — requires local Playwright and Chromium. Verifies all 56 combos, mobile, reduced motion and forced colors, and captures screenshots.
 - `npm run showcase` — serve interactive gallery locally at `http://127.0.0.1:4173`
 
 ## Constraints

@@ -2,7 +2,7 @@
 
 ## Principles
 
-1. **Do not duplicate source code** into consuming projects. Either pin `web-themes` as a package dependency (`github:OptiLabResearch/web-themes#v1.0.0`) or copy only built artifacts from `dist/`.
+1. **Do not duplicate source code** into consuming projects. Either pin `web-themes` as a package dependency (`github:OptiLabResearch/web-themes#v1.1.0`) or copy only built artifacts from `dist/`.
 2. **Use a unique storage namespace** per application (`namespace: 'my-app'`) so apps hosted on the same origin (e.g. `localhost` or a homelab domain) do not overwrite each other's saved preferences.
 3. **Never add global resets** inside theme overrides—override only `--wt-*` tokens.
 
@@ -28,7 +28,25 @@ Include `dist/web-themes-init.js` as a classic synchronous `<script>` in `<head>
 ></script>
 ```
 
-Strict CSP header compatible: `script-src 'self'; style-src 'self'`.
+The initializer works with `script-src 'self'; style-src 'self'` when served from
+the app origin. With that style policy, use `mountAppearancePicker` and the
+external stylesheet in the light DOM. Use `align: 'left'` if the trigger is
+near the left edge so the panel opens toward the page. The optional shadow-DOM component
+inserts its picker stylesheet as a `<style>` element.
+
+## Preference Storage
+
+The initializer reads a namespaced `localStorage` key. The picker saves only the
+appearance selections and schema version in that key. **Reset to default**
+removes the saved preference. When storage is blocked, the picker works in
+memory for the current page. The library makes no telemetry requests. Review
+any storage notice and consent requirements for the host app's own deployment.
+
+Open tabs on the same origin that use the same storage key follow changes
+without a reload. Reset applies each tab's configured defaults, and System mode
+uses the receiving tab's color scheme. Give unrelated apps distinct namespaces.
+Set `listenStorage: false` on a JS controller to keep open tabs independent.
+Custom storage adapters keep their own synchronization behavior.
 
 ## Restricting Themes / Styles (Whitelists)
 

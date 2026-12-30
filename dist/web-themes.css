@@ -180,8 +180,8 @@
 
   /* Inputs */
   --wt-input-bg: #ffffff;
-  --wt-input-border: #c2ccd9;
-  --wt-input-border-hover: #94a3b8;
+  --wt-input-border: #818ea1;
+  --wt-input-border-hover: #748297;
   --wt-input-focus: #1d4ed8;
   --wt-placeholder: #64748b;
 
@@ -255,8 +255,8 @@
   --wt-secondary-fg: #f1f5f9;
 
   --wt-input-bg: #0f172a;
-  --wt-input-border: #334155;
-  --wt-input-border-hover: #475569;
+  --wt-input-border: #5e6c82;
+  --wt-input-border-hover: #69788e;
   --wt-input-focus: #60a5fa;
   --wt-placeholder: #8596ad;
 
@@ -329,8 +329,8 @@
   --wt-secondary-fg: #f1f5f9;
 
   --wt-input-bg: #0f172a;
-  --wt-input-border: #334155;
-  --wt-input-border-hover: #475569;
+  --wt-input-border: #5e6c82;
+  --wt-input-border-hover: #69788e;
   --wt-input-focus: #60a5fa;
   --wt-placeholder: #8596ad;
 
@@ -407,8 +407,8 @@
   --wt-secondary-fg: #18181b;
 
   --wt-input-bg: #ffffff;
-  --wt-input-border: #c7c7cc;
-  --wt-input-border-hover: #a1a1aa;
+  --wt-input-border: #898991;
+  --wt-input-border-hover: #7c7c85;
   --wt-input-focus: #27272a;
   --wt-placeholder: #71717a;
 
@@ -478,8 +478,8 @@
   --wt-secondary-fg: #f4f4f5;
 
   --wt-input-bg: #141417;
-  --wt-input-border: #3f3f46;
-  --wt-input-border-hover: #52525b;
+  --wt-input-border: #696970;
+  --wt-input-border-hover: #74747b;
   --wt-input-focus: #e4e4e7;
   --wt-placeholder: #8a8a93;
 
@@ -551,8 +551,8 @@
   --wt-secondary-fg: #f4f4f5;
 
   --wt-input-bg: #141417;
-  --wt-input-border: #3f3f46;
-  --wt-input-border-hover: #52525b;
+  --wt-input-border: #696970;
+  --wt-input-border-hover: #74747b;
   --wt-input-focus: #e4e4e7;
   --wt-placeholder: #8a8a93;
 
@@ -630,8 +630,8 @@
   --wt-secondary-fg: #100f0f;
 
   --wt-input-bg: #fffdf5;
-  --wt-input-border: #cecdc3;
-  --wt-input-border-hover: #9f9d96;
+  --wt-input-border: #8d8c86;
+  --wt-input-border-hover: #82817b;
   --wt-input-focus: #205ea6;
   --wt-placeholder: #6f6e69;
 
@@ -701,8 +701,8 @@
   --wt-secondary-fg: #cecdc3;
 
   --wt-input-bg: #151413;
-  --wt-input-border: #403e3c;
-  --wt-input-border-hover: #575653;
+  --wt-input-border: #6c6a66;
+  --wt-input-border-hover: #777571;
   --wt-input-focus: #4385be;
   --wt-placeholder: #878580;
 
@@ -774,8 +774,8 @@
   --wt-secondary-fg: #cecdc3;
 
   --wt-input-bg: #151413;
-  --wt-input-border: #403e3c;
-  --wt-input-border-hover: #575653;
+  --wt-input-border: #6c6a66;
+  --wt-input-border-hover: #777571;
   --wt-input-focus: #4385be;
   --wt-placeholder: #878580;
 
@@ -854,8 +854,8 @@
   --wt-secondary-fg: #2e3440;
 
   --wt-input-bg: #ffffff;
-  --wt-input-border: #c5cedd;
-  --wt-input-border-hover: #9aa7bd;
+  --wt-input-border: #7d8597;
+  --wt-input-border-hover: #717b8d;
   --wt-input-focus: #43648c;
   --wt-placeholder: #5a657b;
 
@@ -925,8 +925,8 @@
   --wt-secondary-fg: #eceff4;
 
   --wt-input-bg: #262b36;
-  --wt-input-border: #4c566a;
-  --wt-input-border-hover: #616e88;
+  --wt-input-border: #768195;
+  --wt-input-border-hover: #818da2;
   --wt-input-focus: #88c0d0;
   --wt-placeholder: #94a1b8;
 
@@ -998,8 +998,8 @@
   --wt-secondary-fg: #eceff4;
 
   --wt-input-bg: #262b36;
-  --wt-input-border: #4c566a;
-  --wt-input-border-hover: #616e88;
+  --wt-input-border: #768195;
+  --wt-input-border-hover: #818da2;
   --wt-input-focus: #88c0d0;
   --wt-placeholder: #94a1b8;
 
@@ -1076,8 +1076,8 @@
   --wt-secondary-fg: #1c241d;
 
   --wt-input-bg: #ffffff;
-  --wt-input-border: #c9c7ba;
-  --wt-input-border-hover: #96998a;
+  --wt-input-border: #838c84;
+  --wt-input-border-hover: #768177;
   --wt-input-focus: #2f5d42;
   --wt-placeholder: #626e63;
 
@@ -1147,8 +1147,8 @@
   --wt-secondary-fg: #eaede7;
 
   --wt-input-bg: #161c17;
-  --wt-input-border: #3a473c;
-  --wt-input-border-hover: #536656;
+  --wt-input-border: #677165;
+  --wt-input-border-hover: #727c6f;
   --wt-input-focus: #82b895;
   --wt-placeholder: #8a9586;
 
@@ -1220,8 +1220,8 @@
   --wt-secondary-fg: #eaede7;
 
   --wt-input-bg: #161c17;
-  --wt-input-border: #3a473c;
-  --wt-input-border-hover: #536656;
+  --wt-input-border: #677165;
+  --wt-input-border-hover: #727c6f;
   --wt-input-focus: #82b895;
   --wt-placeholder: #8a9586;
 
@@ -1300,8 +1300,8 @@
   --wt-secondary-fg: #383a52;
 
   --wt-input-bg: #ffffff;
-  --wt-input-border: #bcc0cc;
-  --wt-input-border-hover: #8c8fa1;
+  --wt-input-border: #848699;
+  --wt-input-border-hover: #777a8f;
   --wt-input-focus: #7428d4;
   --wt-placeholder: #656880;
 
@@ -1371,8 +1371,8 @@
   --wt-secondary-fg: #cdd6f4;
 
   --wt-input-bg: #181825;
-  --wt-input-border: #45475a;
-  --wt-input-border-hover: #585b70;
+  --wt-input-border: #6f7489;
+  --wt-input-border-hover: #7a7f96;
   --wt-input-focus: #cba6f7;
   --wt-placeholder: #9399b2;
 
@@ -1444,8 +1444,8 @@
   --wt-secondary-fg: #cdd6f4;
 
   --wt-input-bg: #181825;
-  --wt-input-border: #45475a;
-  --wt-input-border-hover: #585b70;
+  --wt-input-border: #6f7489;
+  --wt-input-border-hover: #7a7f96;
   --wt-input-focus: #cba6f7;
   --wt-placeholder: #9399b2;
 
@@ -2045,6 +2045,7 @@
 .wt-input::placeholder,
 .wt-textarea::placeholder {
   color: var(--wt-placeholder);
+  opacity: 1;
 }
 
 .wt-input:hover:not(:disabled),

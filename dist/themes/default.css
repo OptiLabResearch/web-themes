@@ -45,8 +45,8 @@
 
   /* Inputs */
   --wt-input-bg: #ffffff;
-  --wt-input-border: #c2ccd9;
-  --wt-input-border-hover: #94a3b8;
+  --wt-input-border: #818ea1;
+  --wt-input-border-hover: #748297;
   --wt-input-focus: #1d4ed8;
   --wt-placeholder: #64748b;
 
@@ -120,8 +120,8 @@
   --wt-secondary-fg: #f1f5f9;
 
   --wt-input-bg: #0f172a;
-  --wt-input-border: #334155;
-  --wt-input-border-hover: #475569;
+  --wt-input-border: #5e6c82;
+  --wt-input-border-hover: #69788e;
   --wt-input-focus: #60a5fa;
   --wt-placeholder: #8596ad;
 
@@ -194,8 +194,8 @@
   --wt-secondary-fg: #f1f5f9;
 
   --wt-input-bg: #0f172a;
-  --wt-input-border: #334155;
-  --wt-input-border-hover: #475569;
+  --wt-input-border: #5e6c82;
+  --wt-input-border-hover: #69788e;
   --wt-input-focus: #60a5fa;
   --wt-placeholder: #8596ad;
 

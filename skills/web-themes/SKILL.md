@@ -1,39 +1,67 @@
 ---
 name: web-themes
-description: Integrate, configure, and update the shared OptiLabResearch/web-themes appearance and theming library across websites, dashboards, React/Vite, Next.js, Flask, Tailwind, and shadcn/ui projects instead of inventing custom theme systems.
+description: Integrate or upgrade the web-themes library in an existing web project. Use for its appearance picker, light/dark/system preferences, independent palettes and styles, or semantic CSS tokens in static HTML, Flask, Vite, Next.js, Tailwind, or shadcn/ui.
+metadata:
+  version: "1.1.0"
 ---
 
-# web-themes Integration Skill
+# Integrate web-themes
 
-Use `web-themes` (`https://github.com/OptiLabResearch/web-themes`) whenever a project needs light/dark/system mode, color themes, design styles, semantic CSS tokens, or an appearance picker.
+Use the project's existing package or static-asset workflow. Inspect its theme
+settings, CSS variables, page shell, and Content Security Policy before editing.
+Connect the existing appearance control to one controller, or mount one picker.
+Map the app's semantic variables to `--wt-*` where practical and preserve its
+branding and layout.
 
-## Rules
+## Choose a distribution
 
-1. **Never build a bespoke dark-mode or theme system** when `web-themes` fits.
-2. **Do not duplicate `web-themes/src/` into consuming repos.** Either pin `github:OptiLabResearch/web-themes#v1.0.0` in `package.json` or copy only compiled files from `dist/`.
-3. **Always assign a unique `namespace`** per app (`data-namespace="my-app"` / `initAppearance({ namespace: 'my-app' })`).
-4. **Keep CSP compatibility**: use the external synchronous `web-themes-init.js` script in `<head>`, not inline `<script>` blobs.
-5. **Use `--wt-*` semantic tokens** instead of hardcoded colors.
+- Use the exact version or local archive supplied by the project. For a new Git
+  dependency, pin `github:OptiLabResearch/web-themes#v1.1.0`.
+- For a buildless app, copy `dist/web-themes-init.js`,
+  `dist/web-themes.min.css`, and `dist/web-themes-element.js` from the same
+  release into the app's public assets. Keep the license and third-party notices
+  when redistributing. Copy the built assets, without vendoring the library source.
+- For an existing component system, use `web-themes/css/core` for tokens and
+  add `web-themes/adapters/tailwind.css` or `web-themes/adapters/shadcn.css`
+  only if the project uses that stack. The light-DOM picker also needs
+  `web-themes/css/picker` or the full `web-themes/css` stylesheet.
 
-## Quick Recipes
+## Connect startup and the picker
 
-### Vanilla HTML / Python Flask / Static
-- Copy `dist/web-themes-init.js`, `dist/web-themes.min.css`, and `dist/web-themes-element.js` to `/vendor/`.
-- Add `<script src="/vendor/web-themes-init.js" data-namespace="APP"></script>` and `<link rel="stylesheet" href="/vendor/web-themes.min.css" />` in `<head>`.
-- Place `<wt-appearance-picker show-label namespace="APP"></wt-appearance-picker>` in the header and load `<script type="module" src="/vendor/web-themes-element.js"></script>`.
+Load the self-hosted initializer as a classic synchronous script in `<head>`
+before the theme stylesheet. Set `data-namespace` to an app-specific key and
+use that same namespace and matching defaults on the picker or controller.
+For a static site the markup can look like this:
 
-### React / Vite / Next.js
-- Install: `npm install github:OptiLabResearch/web-themes#v1.0.0`.
-- Load `web-themes-init.js` synchronously before hydration (in `index.html` for Vite or `next/script` `strategy="beforeInteractive"` for Next.js).
-- Import `web-themes/css/core` (or `web-themes/css`), plus optional `web-themes/adapters/tailwind.css` or `web-themes/adapters/shadcn.css`.
-- Call `initAppearance({ namespace: 'APP', defaults: { theme: 'default', mode: 'system', style: 'modern' } })` and mount `mountAppearancePicker(el, { controller })` in the header.
+```html
+<!-- In <head> -->
+<script src="/vendor/web-themes-init.js" data-namespace="my-app"
+  data-default-theme="default" data-default-mode="system"
+  data-default-style="modern"></script>
+<link rel="stylesheet" href="/vendor/web-themes.min.css" />
 
-## Available Options
+<!-- In the app shell -->
+<wt-appearance-picker namespace="my-app" show-label align="left"
+  default-theme="default" default-mode="system" default-style="modern"></wt-appearance-picker>
+<script type="module" src="/vendor/web-themes-element.js"></script>
+```
 
-- **Themes (`data-theme`):** `default`, `graphite`, `paper`, `nordic`, `forest`, `pastel`, `high-contrast`
-- **Modes (`data-mode`):** `light`, `dark`, `system`
-- **Styles (`data-style`):** `modern`, `minimal`, `editorial`, `soft`
+Set `align="left"` when the trigger sits near the left edge, or use right
+alignment near the right edge. For a strict `style-src 'self'` policy, use
+`mountAppearancePicker` with external CSS and `web-themes.js`; the optional
+shadow-DOM element inserts a stylesheet. In a framework, mount the light-DOM
+picker on the client and destroy the returned picker instance on unmount.
+Use the framework's existing client lifecycle and serve the initializer early.
 
-## Updating Consuming Projects
+## Verify the app
 
-- Bump the pinned Git tag (e.g. `#v1.0.0` → `#v1.1.0`) or replace all `dist/` files together from the same release tag, then verify light/dark switching, persistence, and zero console errors.
+Check Light, Dark and System, one non-default palette and style, keyboard
+navigation and focus return, small-screen layout, reload and reset. In v1.1.0,
+tabs on the same origin and storage key share preferences. Test a change and
+reset in two tabs and confirm another app's namespace stays independent. A JS
+controller can opt out with `listenStorage: false`. Look for a theme flash,
+console errors, and conflicts with existing styles.
+
+See the repository's [Integration Guide](https://github.com/OptiLabResearch/web-themes/blob/v1.1.0/docs/INTEGRATION.md)
+for framework examples, whitelists, and CSP details. A consumer's deployment
+remains a separate operation.

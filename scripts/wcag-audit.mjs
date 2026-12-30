@@ -85,13 +85,14 @@ const CHECKS = [
   { fg: '--wt-accent-fg', bg: '--wt-accent', min: 4.5, label: 'accent button fg' },
   { fg: '--wt-accent-text', bg: '--wt-surface', min: 4.5, label: 'accent link on surface' },
   { fg: '--wt-secondary-fg', bg: '--wt-secondary', min: 4.5, label: 'secondary button fg' },
-  { fg: '--wt-placeholder', bg: '--wt-input-bg', min: 3.0, label: 'placeholder on input (UI)' },
+  { fg: '--wt-placeholder', bg: '--wt-input-bg', min: 4.5, label: 'placeholder text on input' },
   { fg: '--wt-danger-fg', bg: '--wt-danger', min: 4.5, label: 'danger button fg' },
   { fg: '--wt-success-fg', bg: '--wt-success', min: 4.5, label: 'success button fg' },
   { fg: '--wt-warning-fg', bg: '--wt-warning', min: 4.5, label: 'warning button fg' },
   { fg: '--wt-info-fg', bg: '--wt-info', min: 4.5, label: 'info button fg' },
   { fg: '--wt-ring', bg: '--wt-bg', min: 3.0, label: 'focus ring on bg (non-text)' },
-  { fg: '--wt-input-border', bg: '--wt-surface', min: 1.5, label: 'input border visibility' },
+  { fg: '--wt-input-border', bg: '--wt-surface', min: 3.0, label: 'input boundary on surface (non-text)' },
+  { fg: '--wt-input-border-hover', bg: '--wt-surface', min: 3.0, label: 'hovered input boundary on surface (non-text)' },
 ];
 
 let totalChecks = 0;

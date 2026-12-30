@@ -630,13 +630,19 @@ code {
     bottom: 0;
     width: 260px;
     z-index: var(--wt-z-modal);
+    visibility: hidden;
     transform: translateX(-100%);
     transition: transform var(--wt-duration-normal) var(--wt-ease);
     box-shadow: var(--wt-popover-shadow);
   }
 
   .sidebar.is-open {
+    visibility: visible;
     transform: translateX(0);
+  }
+
+  .sidebar-close {
+    margin-inline-start: auto;
   }
 
   .sidebar-backdrop {

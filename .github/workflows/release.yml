@@ -12,30 +12,53 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           registry-url: 'https://registry.npmjs.org'
+      - name: Verify tag matches package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo 'Release tag must match the package version.' >&2
+            exit 1
+          fi
       - name: Build, audit WCAG, and run unit tests
         run: npm test
+      - name: Verify checked-in bundles
+        run: git diff --exit-code -- dist
       - name: Pack release archive
-        run: npm pack
+        id: pack
+        run: |
+          archive="$(npm pack --silent)"
+          test -f "$archive"
+          printf 'archive=%s\n' "$archive" >> "$GITHUB_OUTPUT"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_ARCHIVE: ${{ steps.pack.outputs.archive }}
         run: |
           TAG="${GITHUB_REF_NAME}"
           gh release create "$TAG" \
+            --verify-tag \
             --title "web-themes $TAG" \
             --generate-notes \
-            web-themes-*.tgz \
+            "$RELEASE_ARCHIVE" \
+            LICENSE \
+            THIRD_PARTY_NOTICES.md \
+            skills/web-themes/SKILL.md \
             dist/web-themes.min.css \
             dist/web-themes-core.min.css \
             dist/web-themes-init.js \
             dist/web-themes-element.js
-      - name: Publish to npm (when NPM_TOKEN secret is configured)
-        if: ${{ secrets.NPM_TOKEN != '' }}
+      - name: Publish the approved tag to npm
+        if: ${{ vars.NPM_PUBLISH_TAG == github.ref_name }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public
+          RELEASE_ARCHIVE: ${{ steps.pack.outputs.archive }}
+        run: |
+          : "${NODE_AUTH_TOKEN:?Configure NPM_TOKEN before opting this tag in to npm publishing.}"
+          npm publish "$RELEASE_ARCHIVE" --access public

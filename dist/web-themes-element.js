@@ -157,6 +157,27 @@ function safeRemoveStorage(key, storage) {
   }
 }
 
+function watchLocalStorage(key, storage, onChange) {
+  if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const browserWindow = window;
+  let localStorage;
+  try {
+    localStorage = browserWindow.localStorage;
+  } catch {
+    return;
+  }
+  if (!localStorage || (storage != null && storage !== localStorage)) return;
+
+  function onStorage(event) {
+    if (event.storageArea !== localStorage || (event.key !== key && event.key !== null)) return;
+    // Read the current value in case several writes were queued before delivery.
+    onChange(safeReadStorage(key, localStorage));
+  }
+
+  browserWindow.addEventListener('storage', onStorage);
+  return () => browserWindow.removeEventListener('storage', onStorage);
+}
+
 function normalizeAllowed(list, fallback) {
   if (!Array.isArray(list) || list.length === 0) return fallback.slice();
   const filtered = list.filter((id) => fallback.includes(id));
@@ -339,6 +360,7 @@ function createAppearanceController(options = {}) {
   }
 
   function destroy() {
+    stopWatchingStorage?.();
     if (mediaQueryList && mediaHandler) {
       try {
         if (typeof mediaQueryList.removeEventListener === 'function') {
@@ -360,6 +382,9 @@ function createAppearanceController(options = {}) {
   if (options.listenSystem !== false) {
     bindSystemListener();
   }
+  const stopWatchingStorage = options.listenStorage === false
+    ? undefined
+    : watchLocalStorage(storageKey, storage, (saved) => update({ ...defaults, ...saved }, false));
 
   return {
     getState: getSnapshot,

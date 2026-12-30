@@ -1,6 +1,6 @@
 {
   "name": "web-themes",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Lightweight, framework-independent appearance and theming library with 7 light/dark color themes, 4 design styles, semantic CSS tokens, FOUC prevention, and an accessible appearance picker.",
   "type": "module",
   "license": "MIT",

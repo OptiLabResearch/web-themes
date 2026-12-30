@@ -2,6 +2,18 @@
 
 All notable changes to `web-themes` follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-30
+
+- Appearance changes and resets now update other open tabs on the same origin
+  that share a browser storage key.
+- Programmatic controllers can opt out with `listenStorage: false`.
+- Copied integration snippets keep the selected defaults during startup and
+  after the picker mounts. The starter picker opens toward the page.
+- The showcase preserves keyboard focus when switching options and gives
+  clipboard-denied users a manual copy path.
+- Input boundaries meet the strengthened contrast checks across all 14
+  palettes, including hover states.
+
 ## [1.0.1] - 2026-12-30
 
 ### Added

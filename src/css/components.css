@@ -202,6 +202,7 @@
 .wt-input::placeholder,
 .wt-textarea::placeholder {
   color: var(--wt-placeholder);
+  opacity: 1;
 }
 
 .wt-input:hover:not(:disabled),
