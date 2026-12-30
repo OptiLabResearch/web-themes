@@ -81,7 +81,8 @@ function stripExports(js) {
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distThemesDir, { recursive: true });
 
-const banner = '/*! web-themes v1.0.1 | MIT License | https://github.com/OptiLabResearch/web-themes */\n';
+const { version } = JSON.parse(read(path.join(rootDir, 'package.json')));
+const banner = `/*! web-themes v${version} | MIT License | https://github.com/OptiLabResearch/web-themes */\n`;
 
 const tokensCss = read(path.join(srcCss, 'tokens.css'));
 const themeCssList = THEME_FILES.map((file) => {

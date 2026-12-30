@@ -2,7 +2,7 @@
 
 All notable changes to `web-themes` follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.1.1] - 2026-12-30
 
 - The appearance picker and its trigger now follow Light mode even when the
   operating system prefers dark mode.

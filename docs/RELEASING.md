@@ -22,6 +22,6 @@
 
 ## Safely Updating Consuming Projects
 
-- **Pinned Git dependency:** bump `#v1.0.1` → `#v1.1.0` in `package.json`, reinstall, and check `CHANGELOG.md` for any schema changes.
+- **Pinned Git dependency:** bump `#v1.1.0` → `#v1.1.1` in `package.json`, reinstall, and check `CHANGELOG.md` for any schema changes.
 - **Self-hosted dist files:** replace `web-themes-init.js`, `web-themes.min.css` (or `core`), and `web-themes-element.js` together from the same release tag.
 - Verify your app still uses `--wt-*` semantic tokens and its unique `namespace`.

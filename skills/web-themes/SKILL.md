@@ -2,7 +2,7 @@
 name: web-themes
 description: Integrate or upgrade the web-themes library in an existing web project. Use for its appearance picker, light/dark/system preferences, independent palettes and styles, or semantic CSS tokens in static HTML, Flask, Vite, Next.js, Tailwind, or shadcn/ui.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Integrate web-themes
@@ -16,7 +16,7 @@ branding and layout.
 ## Choose a distribution
 
 - Use the exact version or local archive supplied by the project. For a new Git
-  dependency, pin `github:OptiLabResearch/web-themes#v1.1.0`.
+  dependency, pin `github:OptiLabResearch/web-themes#v1.1.1`.
 - For a buildless app, copy `dist/web-themes-init.js`,
   `dist/web-themes.min.css`, and `dist/web-themes-element.js` from the same
   release into the app's public assets. Keep the license and third-party notices
@@ -62,6 +62,6 @@ reset in two tabs and confirm another app's namespace stays independent. A JS
 controller can opt out with `listenStorage: false`. Look for a theme flash,
 console errors, and conflicts with existing styles.
 
-See the repository's [Integration Guide](https://github.com/OptiLabResearch/web-themes/blob/v1.1.0/docs/INTEGRATION.md)
+See the repository's [Integration Guide](https://github.com/OptiLabResearch/web-themes/blob/v1.1.1/docs/INTEGRATION.md)
 for framework examples, whitelists, and CSP details. A consumer's deployment
 remains a separate operation.

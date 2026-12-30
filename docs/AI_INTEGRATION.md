@@ -7,7 +7,7 @@ by your agent and invoke `$web-themes`, or give the agent the file directly.
 ## Standard Integration Checklist
 
 1. **Install or vendor built assets only** (never copy `src/` into a consuming app):
-   - Node projects: `npm install github:OptiLabResearch/web-themes#v1.1.0`
+   - Node projects: `npm install github:OptiLabResearch/web-themes#v1.1.1`
    - Non-Node / static / Flask projects: copy `dist/web-themes-init.js`, `dist/web-themes.min.css`, and `dist/web-themes-element.js` from the same release.
 2. **Prevent FOUC (CSP-safe)**: load `web-themes-init.js` synchronously in `<head>` with a project-specific `data-namespace="<project-name>"`.
 3. **Import styles without resets**:

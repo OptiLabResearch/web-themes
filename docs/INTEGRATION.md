@@ -2,7 +2,7 @@
 
 ## Principles
 
-1. **Do not duplicate source code** into consuming projects. Either pin `web-themes` as a package dependency (`github:OptiLabResearch/web-themes#v1.1.0`) or copy only built artifacts from `dist/`.
+1. **Do not duplicate source code** into consuming projects. Either pin `web-themes` as a package dependency (`github:OptiLabResearch/web-themes#v1.1.1`) or copy only built artifacts from `dist/`.
 2. **Use a unique storage namespace** per application (`namespace: 'my-app'`) so apps hosted on the same origin (e.g. `localhost` or a homelab domain) do not overwrite each other's saved preferences.
 3. **Never add global resets** inside theme overrides—override only `--wt-*` tokens.
 

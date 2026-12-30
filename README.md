@@ -26,7 +26,7 @@ The screenshots are available in the source checkout under `docs/assets/`.
 ### Option 1: Pinned Git dependency (npm / pnpm / yarn / bun)
 
 ```bash
-npm install github:OptiLabResearch/web-themes#v1.1.0
+npm install github:OptiLabResearch/web-themes#v1.1.1
 ```
 
 ### Option 2: Self-hosted distribution files (zero Node required)
