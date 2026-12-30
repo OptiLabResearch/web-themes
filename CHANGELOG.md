@@ -2,6 +2,16 @@
 
 All notable changes to `web-themes` follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-30
+
+### Added
+- `CONTRIBUTING.md`, `SECURITY.md`, and `docs/DESIGN.md` (linked from `AGENTS.md`).
+- Explicit numeric data labels on the showcase SVG bar chart.
+
+### Changed
+- Removed duplicate `dist/web-themes-picker.js` bundle; `web-themes/picker` now resolves to `dist/web-themes.js`.
+- Removed unused `Series 5` item from the showcase line chart legend and refreshed screenshots.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
